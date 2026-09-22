@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn to Code — HTML, CSS, JS &amp; more</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #efede4;
+    --ink: #23281f;
+    --forest: #22452f;
+    --forest-dark: #16301f;
+    --gold: #a6752c;
+    --line: #d9d4c4;
+    --card: #f8f6ef;
+    --muted: #7a7360;
+    --body: #4b5044;
+    --ok: #2c5233;
+    --ok-bg: #e3ecdf;
+    --err: #7a2b2b;
+    --err-bg: #f4dede;
+    --field: #ffffff;
+  }
+  html[data-theme="dark"] {
+    --paper: #14170f;
+    --ink: #e8e6dc;
+    --forest: #3f7a52;
+    --forest-dark: #cfe6d6;
+    --gold: #d4a457;
+    --line: #33382c;
+    --card: #1d211a;
+    --muted: #a8a290;
+    --body: #cbccc2;
+    --ok: #86c78f;
+    --ok-bg: #1e2e20;
+    --err: #e79b9b;
+    --err-bg: #33201f;
+    --field: #10130c;
+  }
+  html[data-theme="dark"] iframe { background: #f8f6ef; }
+  html[data-theme="dark"] textarea,
+  html[data-theme="dark"] input[type="text"] { background: var(--field); color: var(--ink); }
+  html[data-theme="dark"] .tab-btn.active { background: var(--forest); color: #0f120b; }
+
+  /* Uniform text size across the whole page */
+  html { font-size: 16px; }
+  body, p, span, li, td, th, label, a, button, input, textarea, select,
+  h1, h2, h3, h4, h5, h6, div, footer, small, em, strong {
+    font-size: 1rem !important;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-weight: 600; }
+
+  body { background: var(--paper); color: var(--ink); transition: background .2s ease, color .2s ease; font-family: Cambria, Georgia, 'Times New Roman', serif; }
+  h1, h2, .display { font-family: Cambria, Georgia, 'Times New Roman', serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  textarea { font-family: 'JetBrains Mono', monospace; resize: vertical; min-height: 8rem; }
+
+  /* Ruled-paper look for the code editors: cream background with faint horizontal lines */
+  textarea.code-paper {
+    background-color: #f7f1de !important;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(1.6em - 1px),
+      #e6dcc0 calc(1.6em - 1px),
+      #e6dcc0 1.6em
+    ) !important;
+    background-attachment: local !important;
+    background-position: 0 -0.15em !important;
+    color: #3a3524 !important;
+  }
+  html[data-theme="dark"] textarea.code-paper {
+    background-color: #201d15 !important;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(1.6em - 1px),
+      #3a3524 calc(1.6em - 1px),
+      #3a3524 1.6em
+    ) !important;
+    color: #e8e0c8 !important;
+  }
+  .tab-btn.active { background: var(--forest); color: #fff; }
+  .tab-btn { color: var(--forest-dark); position: relative; }
+  .tab-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 999px;
+    background: var(--gold); margin-left: 6px; vertical-align: middle;
+  }
+  iframe { background: white; }
+  .quiz-option { cursor: pointer; }
+  .quiz-option.correct { background: var(--ok-bg) !important; border-color: var(--ok) !important; }
+  .quiz-option.incorrect { background: var(--err-bg) !important; border-color: var(--err) !important; }
+  .progress-track { background: var(--line); }
+  .progress-fill { background: var(--forest); transition: width .3s ease; }
+
+  /* App shell: left nav + main content */
+  .app-shell { display: flex; flex-direction: column; }
+  .app-sidebar {
+    display: flex; flex-direction: row; flex-wrap: wrap; gap: .4rem;
+    padding: .9rem 1.5rem; border-bottom: 1px solid var(--line);
+  }
+  .app-nav-btn {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .55rem .9rem; border-radius: .5rem; border: 1px solid transparent;
+    color: var(--forest-dark); white-space: nowrap; text-align: left;
+  }
+  .app-nav-btn:hover { border-color: var(--line); }
+  .app-nav-btn.active { background: var(--forest); color: #fff; }
+  html[data-theme="dark"] .app-nav-btn.active { color: #0f120b; }
+  .app-main { flex: 1; min-width: 0; }
+  @media (min-width: 768px) {
+    .app-shell { flex-direction: row; align-items: flex-start; }
+    .app-sidebar {
+      flex-direction: column; flex-wrap: nowrap; width: 15rem; min-width: 15rem;
+      border-bottom: none; border-right: 1px solid var(--line);
+      position: sticky; top: 0; align-self: flex-start;
+      height: 100vh; overflow-y: auto; padding: 1.5rem 1rem;
+    }
+    .app-nav-btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body class="min-h-screen">
+
+  <header class="border-b" style="border-color: var(--line);">
+    <div class="w-full px-6 py-4 flex items-center justify-between">
+      <span class="display text-xl font-semibold" style="color: var(--forest-dark);">Learn to Code</span>
+      <div class="flex items-center gap-4">
+        <button id="theme-toggle" class="px-3 py-1.5 rounded border" style="border-color: var(--line); color: var(--forest-dark);" aria-pressed="false">
+          <span id="theme-toggle-label">Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav id="app-sidebar" class="app-sidebar">
+      <button class="app-nav-btn active" data-view="dashboard"><span aria-hidden="true">📊</span> Dashboard</button>
+      <button class="app-nav-btn" data-view="coding"><span aria-hidden="true">💻</span> Coding</button>
+      <button class="app-nav-btn" data-view="files"><span aria-hidden="true">📁</span> Files</button>
+      <button class="app-nav-btn" data-view="ai"><span aria-hidden="true">🤖</span> AI Plan</button>
+      <button class="app-nav-btn" data-view="notes"><span aria-hidden="true">📝</span> Notes</button>
+      <button class="app-nav-btn" data-view="settings"><span aria-hidden="true">⚙️</span> Settings</button>
+    </nav>
+
+    <main class="app-main">
+    <section id="view-dashboard" class="app-view">
+
+  <section class="w-full px-6 pt-10 pb-6">
+    <p class="text-sm" style="color: var(--gold);">Six short lessons</p>
+    <h1 class="display text-3xl md:text-4xl mt-2" style="color: var(--forest-dark);">Read a little, edit some code, watch it change.</h1>
+    <p class="mt-3 max-w-xl text-sm" style="color:var(--body);">
+      Pick a lesson tab below. Each one has a short explanation, a code box you can
+      type into, a live preview, a "check my work" button, and two quick quiz
+      questions. Nothing is graded harshly — break things on purpose, that's the
+      fastest way to learn what each line does. Your code and progress are saved
+      in this browser, so you can close the tab and pick up where you left off.
+      Use "Save code" to add a snapshot to the table at the bottom of the page,
+      or "Download" to grab the current code as its own file any time.
+    </p>
+
+    <!-- Overall progress -->
+    <div class="mt-6 max-w-md">
+      <div class="flex items-center justify-between text-xs mb-1" style="color:var(--muted);">
+        <span id="progress-label">0 of 6 lessons complete</span>
+        <button id="reset-progress-btn" class="underline hover:opacity-70" style="color:var(--muted);">Reset all progress</button>
+      </div>
+      <div class="progress-track w-full h-2 rounded-full overflow-hidden">
+        <div id="progress-fill" class="progress-fill h-full" style="width:0%;"></div>
+      </div>
+    </div>
+
+    <button id="dashboard-start-btn" class="mt-6 px-5 py-2 rounded text-sm font-medium text-white" style="background: var(--forest);">Go to Coding →</button>
+  </section>
+
+    </section>
+    <!-- /view-dashboard -->
+
+    <section id="view-coding" class="app-view hidden">
+
+  <!-- Lesson tabs -->
+  <section class="w-full px-6">
+    <div class="flex flex-col md:flex-row gap-6">
+
+      <!-- Sidebar -->
+      <nav class="md:w-56 md:shrink-0">
+        <div class="flex flex-wrap md:flex-col gap-2 md:sticky md:top-6">
+          <button class="tab-btn active px-4 py-2 rounded text-sm font-medium border md:flex md:w-full md:items-center md:justify-between md:text-left" data-lesson="html" style="border-color: var(--line);">1. HTML<span class="tab-dot hidden" id="dot-html"></span></button>
+          <button class="tab-btn px-4 py-2 rounded text-sm font-medium border md:flex md:w-full md:items-center md:justify-between md:text-left" data-lesson="css" style="border-color: var(--line);">2. CSS<span class="tab-dot hidden" id="dot-css"></span></button>
+          <button class="tab-btn px-4 py-2 rounded text-sm font-medium border md:flex md:w-full md:items-center md:justify-between md:text-left" data-lesson="js" style="border-color: var(--line);">3. JavaScript<span class="tab-dot hidden" id="dot-js"></span></button>
+          <button class="tab-btn px-4 py-2 rounded text-sm font-medium border md:flex md:w-full md:items-center md:justify-between md:text-left" data-lesson="arrays" style="border-color: var(--line);">4. Arrays &amp; Loops<span class="tab-dot hidden" id="dot-arrays"></span></button>
+          <button class="tab-btn px-4 py-2 rounded text-sm font-medium border md:flex md:w-full md:items-center md:justify-between md:text-left" data-lesson="objects" style="border-color: var(--line);">5. Objects<span class="tab-dot hidden" id="dot-objects"></span></button>
+          <button class="tab-btn px-4 py-2 rounded text-sm font-medium border md:flex md:w-full md:items-center md:justify-between md:text-left" data-lesson="dom" style="border-color: var(--line);">6. DOM &amp; Events<span class="tab-dot hidden" id="dot-dom"></span></button>
+        </div>
+      </nav>
+
+      <!-- Lesson content -->
+      <div class="flex-1 min-w-0">
+
+    <!-- ===================== LESSON: HTML ===================== -->
+    <div class="lesson" id="lesson-html">
+      <div class="rounded-lg border p-5 mb-4" style="background: var(--card); border-color: var(--line);">
+        <h2 class="display text-xl mb-2" style="color: var(--forest-dark);">HTML — the skeleton</h2>
+        <p class="text-sm" style="color:var(--body);">
+          HTML is made of <span class="mono">&lt;tags&gt;</span>. Most tags come in pairs: an opening tag
+          and a closing one with a slash, like <span class="mono">&lt;p&gt;text&lt;/p&gt;</span>. Everything
+          between them is that tag's content. Tags can nest inside each other — that nesting is what
+          gives a page its structure.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Your code</p>
+          <textarea id="html-input" class="w-full h-96 rounded border p-3 text-sm code-paper" style="border-color: var(--line); background: var(--field); color: var(--ink);">&lt;h1&gt;Hello, world&lt;/h1&gt;
+&lt;p&gt;This is a paragraph. Try adding a
+&lt;strong&gt;bold word&lt;/strong&gt; here. Here is a
+&lt;span class="highlight"&gt;highlighted phrase&lt;/span&gt; too.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;First item&lt;/li&gt;
+  &lt;li&gt;Second item&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Live preview</p>
+          <iframe id="html-preview" class="w-full h-96 rounded border" style="border-color: var(--line);"></iframe>
+        </div>
+      </div>
+      <p class="text-sm mt-3" style="color:var(--muted);">Try it: change <span class="mono">&lt;h1&gt;</span> to <span class="mono">&lt;h3&gt;</span>, or add a second <span class="mono">&lt;li&gt;</span>. The preview updates as you type.</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="check-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="html" style="border-color: var(--forest); color: var(--forest-dark);">Check my work</button>
+        <button class="save-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="html" style="border-color: var(--gold); color: var(--gold);">Save code</button>
+        <button class="download-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="html" style="border-color: var(--line); color:var(--body);">Download</button>
+        <button class="reset-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="html" style="border-color: var(--line); color:var(--muted);">Reset code</button>
+      </div>
+      <p class="check-msg text-sm mt-2" id="check-msg-html"></p>
+
+      <!-- Quiz -->
+      <div class="rounded-lg border p-5 mt-5" style="background: var(--card); border-color: var(--line);">
+        <p class="text-xs uppercase tracking-wide mb-3" style="color:var(--muted);">Quick check</p>
+        <div class="quiz-block" data-lesson="html">
+          <div class="quiz-q mb-4" data-q="0">
+            <p class="text-sm font-medium mb-2">1. Which of these is a valid HTML tag pair?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-html-0" value="0" class="mr-2">&lt;p&gt;text&lt;p&gt;</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-html-0" value="1" class="mr-2">&lt;p&gt;text&lt;/p&gt;</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-html-0" value="2" class="mr-2">&lt;p&gt;text&lt;\p&gt;</label>
+          </div>
+          <div class="quiz-q mb-2" data-q="1">
+            <p class="text-sm font-medium mb-2">2. What does nesting tags do?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-html-1" value="0" class="mr-2">Deletes the outer tag</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-html-1" value="1" class="mr-2">Creates structure by putting elements inside each other</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-html-1" value="2" class="mr-2">Makes text bold automatically</label>
+          </div>
+        </div>
+        <button class="quiz-check-btn mt-2 px-4 py-1.5 rounded text-sm font-medium border" data-lesson="html" style="border-color: var(--forest); color: var(--forest-dark);">Check answers</button>
+        <p class="quiz-msg text-sm mt-2" id="quiz-msg-html"></p>
+      </div>
+    </div>
+
+    <!-- ===================== LESSON: CSS ===================== -->
+    <div class="lesson hidden" id="lesson-css">
+      <div class="rounded-lg border p-5 mb-4" style="background: var(--card); border-color: var(--line);">
+        <h2 class="display text-xl mb-2" style="color: var(--forest-dark);">CSS — the skin</h2>
+        <p class="text-sm" style="color:var(--body);">
+          CSS rules follow one shape: <span class="mono">selector { property: value; }</span>.
+          The selector says <em>which</em> elements to style — a tag name, a <span class="mono">.class</span>,
+          or an <span class="mono">#id</span>. Everything inside the curly braces is a list of properties
+          you're setting on those elements. This preview is now linked to Lesson 1 — it styles the actual
+          HTML you wrote there, the way a real website's HTML and CSS work together.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Your code</p>
+          <textarea id="css-input" class="w-full h-96 rounded border p-3 text-sm code-paper" style="border-color: var(--line); background: var(--field); color: var(--ink);">body {
+  font-family: sans-serif;
+  padding: 20px;
+}
+h1 {
+  color: #22452f;
+}
+.highlight {
+  background: #fbe8d6;
+  padding: 4px 8px;
+  border-radius: 4px;
+}</textarea>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Live preview</p>
+          <iframe id="css-preview" class="w-full h-96 rounded border" style="border-color: var(--line);"></iframe>
+        </div>
+      </div>
+      <p class="text-sm mt-3" style="color:var(--muted);">Try it: switch to the HTML tab, tweak your markup (e.g. add a <span class="mono">.highlight</span> span around a word), then come back here and style it. Changes in either tab now show up together.</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="check-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="css" style="border-color: var(--forest); color: var(--forest-dark);">Check my work</button>
+        <button class="save-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="css" style="border-color: var(--gold); color: var(--gold);">Save code</button>
+        <button class="download-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="css" style="border-color: var(--line); color:var(--body);">Download</button>
+        <button class="reset-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="css" style="border-color: var(--line); color:var(--muted);">Reset code</button>
+      </div>
+      <p class="check-msg text-sm mt-2" id="check-msg-css"></p>
+
+      <div class="rounded-lg border p-5 mt-5" style="background: var(--card); border-color: var(--line);">
+        <p class="text-xs uppercase tracking-wide mb-3" style="color:var(--muted);">Quick check</p>
+        <div class="quiz-block" data-lesson="css">
+          <div class="quiz-q mb-4" data-q="0">
+            <p class="text-sm font-medium mb-2">1. In <span class="mono">h1 { color: red; }</span>, what is <span class="mono">h1</span>?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-css-0" value="0" class="mr-2">The property</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-css-0" value="1" class="mr-2">The selector</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-css-0" value="2" class="mr-2">The value</label>
+          </div>
+          <div class="quiz-q mb-2" data-q="1">
+            <p class="text-sm font-medium mb-2">2. How do you target elements with <span class="mono">class="highlight"</span>?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-css-1" value="0" class="mr-2">.highlight</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-css-1" value="1" class="mr-2">#highlight</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-css-1" value="2" class="mr-2">highlight()</label>
+          </div>
+        </div>
+        <button class="quiz-check-btn mt-2 px-4 py-1.5 rounded text-sm font-medium border" data-lesson="css" style="border-color: var(--forest); color: var(--forest-dark);">Check answers</button>
+        <p class="quiz-msg text-sm mt-2" id="quiz-msg-css"></p>
+      </div>
+    </div>
+
+    <!-- ===================== LESSON: JS ===================== -->
+    <div class="lesson hidden" id="lesson-js">
+      <div class="rounded-lg border p-5 mb-4" style="background: var(--card); border-color: var(--line);">
+        <h2 class="display text-xl mb-2" style="color: var(--forest-dark);">JavaScript — the behaviour</h2>
+        <p class="text-sm" style="color:var(--body);">
+          JavaScript makes a page <em>do</em> things: react to clicks, do math, change
+          text on the page. <span class="mono">let</span> and <span class="mono">const</span> create
+          variables (boxes that hold a value). <span class="mono">document.getElementById('x')</span> finds
+          an HTML element by its <span class="mono">id</span> so you can change it.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Your code</p>
+          <textarea id="js-input" class="w-full h-96 rounded border p-3 text-sm code-paper" style="border-color: var(--line); background: var(--field); color: var(--ink);">let count = 0;
+
+function increase() {
+  count = count + 1;
+  document.getElementById('output').textContent = count;
+}
+
+document.getElementById('btn').addEventListener('click', increase);</textarea>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Live preview</p>
+          <iframe id="js-preview" class="w-full h-96 rounded border" style="border-color: var(--line);"></iframe>
+        </div>
+      </div>
+      <p class="text-sm mt-3" style="color:var(--muted);">Try it: click the button in the preview a few times, then change <span class="mono">count = count + 1</span> to <span class="mono">count = count + 2</span> and click Run again.</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="check-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="js" style="border-color: var(--forest); color: var(--forest-dark);">Check my work</button>
+        <button class="save-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="js" style="border-color: var(--gold); color: var(--gold);">Save code</button>
+        <button class="download-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="js" style="border-color: var(--line); color:var(--body);">Download</button>
+        <button class="reset-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="js" style="border-color: var(--line); color:var(--muted);">Reset code</button>
+      </div>
+      <p class="check-msg text-sm mt-2" id="check-msg-js"></p>
+
+      <div class="rounded-lg border p-5 mt-5" style="background: var(--card); border-color: var(--line);">
+        <p class="text-xs uppercase tracking-wide mb-3" style="color:var(--muted);">Quick check</p>
+        <div class="quiz-block" data-lesson="js">
+          <div class="quiz-q mb-4" data-q="0">
+            <p class="text-sm font-medium mb-2">1. What does <span class="mono">let count = 0</span> do?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-js-0" value="0" class="mr-2">Creates a variable named count set to 0</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-js-0" value="1" class="mr-2">Deletes the count variable</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-js-0" value="2" class="mr-2">Runs a function called count</label>
+          </div>
+          <div class="quiz-q mb-2" data-q="1">
+            <p class="text-sm font-medium mb-2">2. What does <span class="mono">document.getElementById('output')</span> do?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-js-1" value="0" class="mr-2">Creates a new element with id output</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-js-1" value="1" class="mr-2">Finds the existing element with id="output"</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-js-1" value="2" class="mr-2">Deletes the element with id output</label>
+          </div>
+        </div>
+        <button class="quiz-check-btn mt-2 px-4 py-1.5 rounded text-sm font-medium border" data-lesson="js" style="border-color: var(--forest); color: var(--forest-dark);">Check answers</button>
+        <p class="quiz-msg text-sm mt-2" id="quiz-msg-js"></p>
+      </div>
+    </div>
+
+    <!-- ===================== LESSON: ARRAYS & LOOPS ===================== -->
+    <div class="lesson hidden" id="lesson-arrays">
+      <div class="rounded-lg border p-5 mb-4" style="background: var(--card); border-color: var(--line);">
+        <h2 class="display text-xl mb-2" style="color: var(--forest-dark);">Arrays &amp; Loops — handling lists</h2>
+        <p class="text-sm" style="color:var(--body);">
+          An <span class="mono">array</span> holds a list of values in order, like
+          <span class="mono">["apple", "banana", "cherry"]</span>. A <span class="mono">for</span> loop
+          repeats a block of code, usually once per item in a list — this is how you turn a handful of
+          data into a full list of customers, products, or invoice rows without writing the same line
+          over and over.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Your code</p>
+          <textarea id="arrays-input" class="w-full h-96 rounded border p-3 text-sm code-paper" style="border-color: var(--line); background: var(--field); color: var(--ink);">let fruits = ["apple", "banana", "cherry"];
+let list = document.getElementById('list');
+
+for (let i = 0; i < fruits.length; i++) {
+  list.innerHTML += "<li>" + fruits[i] + "</li>";
+}</textarea>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Live preview</p>
+          <iframe id="arrays-preview" class="w-full h-96 rounded border" style="border-color: var(--line);"></iframe>
+        </div>
+      </div>
+      <p class="text-sm mt-3" style="color:var(--muted);">Try it: add a fourth fruit to the array, or change <span class="mono">i++</span> to count by twos.</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="check-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="arrays" style="border-color: var(--forest); color: var(--forest-dark);">Check my work</button>
+        <button class="save-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="arrays" style="border-color: var(--gold); color: var(--gold);">Save code</button>
+        <button class="download-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="arrays" style="border-color: var(--line); color:var(--body);">Download</button>
+        <button class="reset-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="arrays" style="border-color: var(--line); color:var(--muted);">Reset code</button>
+      </div>
+      <p class="check-msg text-sm mt-2" id="check-msg-arrays"></p>
+
+      <div class="rounded-lg border p-5 mt-5" style="background: var(--card); border-color: var(--line);">
+        <p class="text-xs uppercase tracking-wide mb-3" style="color:var(--muted);">Quick check</p>
+        <div class="quiz-block" data-lesson="arrays">
+          <div class="quiz-q mb-4" data-q="0">
+            <p class="text-sm font-medium mb-2">1. What does <span class="mono">fruits.length</span> return?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-arrays-0" value="0" class="mr-2">The first fruit in the list</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-arrays-0" value="1" class="mr-2">The number of items in the array</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-arrays-0" value="2" class="mr-2">Nothing — arrays don't have a length</label>
+          </div>
+          <div class="quiz-q mb-2" data-q="1">
+            <p class="text-sm font-medium mb-2">2. What does <span class="mono">i++</span> do inside the loop?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-arrays-1" value="0" class="mr-2">Increases i by 1 each time</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-arrays-1" value="1" class="mr-2">Decreases i by 1 each time</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-arrays-1" value="2" class="mr-2">Stops the loop immediately</label>
+          </div>
+        </div>
+        <button class="quiz-check-btn mt-2 px-4 py-1.5 rounded text-sm font-medium border" data-lesson="arrays" style="border-color: var(--forest); color: var(--forest-dark);">Check answers</button>
+        <p class="quiz-msg text-sm mt-2" id="quiz-msg-arrays"></p>
+      </div>
+    </div>
+
+    <!-- ===================== LESSON: OBJECTS ===================== -->
+    <div class="lesson hidden" id="lesson-objects">
+      <div class="rounded-lg border p-5 mb-4" style="background: var(--card); border-color: var(--line);">
+        <h2 class="display text-xl mb-2" style="color: var(--forest-dark);">Objects — grouping related data</h2>
+        <p class="text-sm" style="color:var(--body);">
+          An <span class="mono">object</span> groups related values under named keys, like
+          <span class="mono">{ title: "...", author: "..." }</span>. This is exactly the shape of a real
+          record — a customer, a product, an invoice — where each field has a name. You read a value
+          with dot notation: <span class="mono">book.title</span>.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Your code</p>
+          <textarea id="objects-input" class="w-full h-96 rounded border p-3 text-sm code-paper" style="border-color: var(--line); background: var(--field); color: var(--ink);">let book = {
+  title: "The Hobbit",
+  author: "J.R.R. Tolkien",
+  pages: 310
+};
+
+document.getElementById('output').textContent =
+  book.title + " by " + book.author + " (" + book.pages + " pages)";</textarea>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Live preview</p>
+          <iframe id="objects-preview" class="w-full h-96 rounded border" style="border-color: var(--line);"></iframe>
+        </div>
+      </div>
+      <p class="text-sm mt-3" style="color:var(--muted);">Try it: add a <span class="mono">year</span> property to <span class="mono">book</span> and show it in the sentence too.</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="check-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="objects" style="border-color: var(--forest); color: var(--forest-dark);">Check my work</button>
+        <button class="save-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="objects" style="border-color: var(--gold); color: var(--gold);">Save code</button>
+        <button class="download-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="objects" style="border-color: var(--line); color:var(--body);">Download</button>
+        <button class="reset-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="objects" style="border-color: var(--line); color:var(--muted);">Reset code</button>
+      </div>
+      <p class="check-msg text-sm mt-2" id="check-msg-objects"></p>
+
+      <div class="rounded-lg border p-5 mt-5" style="background: var(--card); border-color: var(--line);">
+        <p class="text-xs uppercase tracking-wide mb-3" style="color:var(--muted);">Quick check</p>
+        <div class="quiz-block" data-lesson="objects">
+          <div class="quiz-q mb-4" data-q="0">
+            <p class="text-sm font-medium mb-2">1. How do you read the title from <span class="mono">book = { title: "..." }</span>?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-objects-0" value="0" class="mr-2">book[title]</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-objects-0" value="1" class="mr-2">book.title</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-objects-0" value="2" class="mr-2">book->title</label>
+          </div>
+          <div class="quiz-q mb-2" data-q="1">
+            <p class="text-sm font-medium mb-2">2. Objects store data as:</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-objects-1" value="0" class="mr-2">A single value</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-objects-1" value="1" class="mr-2">Key-value pairs</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-objects-1" value="2" class="mr-2">An ordered list only</label>
+          </div>
+        </div>
+        <button class="quiz-check-btn mt-2 px-4 py-1.5 rounded text-sm font-medium border" data-lesson="objects" style="border-color: var(--forest); color: var(--forest-dark);">Check answers</button>
+        <p class="quiz-msg text-sm mt-2" id="quiz-msg-objects"></p>
+      </div>
+    </div>
+
+    <!-- ===================== LESSON: DOM & EVENTS ===================== -->
+    <div class="lesson hidden" id="lesson-dom">
+      <div class="rounded-lg border p-5 mb-4" style="background: var(--card); border-color: var(--line);">
+        <h2 class="display text-xl mb-2" style="color: var(--forest-dark);">DOM &amp; Events — reacting to the user</h2>
+        <p class="text-sm" style="color:var(--body);">
+          The DOM is the live version of your page that JavaScript can read and change.
+          <span class="mono">classList.toggle('name')</span> switches a CSS class on and off, which is
+          how you show/hide things or flip a style without rewriting the element. Events like
+          <span class="mono">click</span> let your code respond the moment something happens.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Your code</p>
+          <textarea id="dom-input" class="w-full h-96 rounded border p-3 text-sm code-paper" style="border-color: var(--line); background: var(--field); color: var(--ink);">const box = document.getElementById('box');
+
+box.addEventListener('click', () => {
+  box.classList.toggle('on');
+});</textarea>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wide mb-2" style="color:var(--muted);">Live preview</p>
+          <iframe id="dom-preview" class="w-full h-96 rounded border" style="border-color: var(--line);"></iframe>
+        </div>
+      </div>
+      <p class="text-sm mt-3" style="color:var(--muted);">Try it: click the box in the preview to toggle its color, then change the code so clicking also changes its text.</p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button class="check-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="dom" style="border-color: var(--forest); color: var(--forest-dark);">Check my work</button>
+        <button class="save-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="dom" style="border-color: var(--gold); color: var(--gold);">Save code</button>
+        <button class="download-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="dom" style="border-color: var(--line); color:var(--body);">Download</button>
+        <button class="reset-btn px-4 py-1.5 rounded text-sm font-medium border" data-lesson="dom" style="border-color: var(--line); color:var(--muted);">Reset code</button>
+      </div>
+      <p class="check-msg text-sm mt-2" id="check-msg-dom"></p>
+
+      <div class="rounded-lg border p-5 mt-5" style="background: var(--card); border-color: var(--line);">
+        <p class="text-xs uppercase tracking-wide mb-3" style="color:var(--muted);">Quick check</p>
+        <div class="quiz-block" data-lesson="dom">
+          <div class="quiz-q mb-4" data-q="0">
+            <p class="text-sm font-medium mb-2">1. What does <span class="mono">classList.toggle('on')</span> do?</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-dom-0" value="0" class="mr-2">Always adds the class</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-dom-0" value="1" class="mr-2">Switches the class on and off each time it's called</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-dom-0" value="2" class="mr-2">Deletes the element</label>
+          </div>
+          <div class="quiz-q mb-2" data-q="1">
+            <p class="text-sm font-medium mb-2">2. The second argument to <span class="mono">addEventListener</span> is:</p>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-dom-1" value="0" class="mr-2">A CSS selector</label>
+            <label class="quiz-option block text-sm border rounded p-2 mb-1" style="border-color: var(--line);"><input type="radio" name="quiz-dom-1" value="1" class="mr-2">A function to run when the event fires</label>
+            <label class="quiz-option block text-sm border rounded p-2" style="border-color: var(--line);"><input type="radio" name="quiz-dom-1" value="2" class="mr-2">The element's id</label>
+          </div>
+        </div>
+        <button class="quiz-check-btn mt-2 px-4 py-1.5 rounded text-sm font-medium border" data-lesson="dom" style="border-color: var(--forest); color: var(--forest-dark);">Check answers</button>
+        <p class="quiz-msg text-sm mt-2" id="quiz-msg-dom"></p>
+      </div>
+    </div>
+
+    <div class="flex justify-center my-6">
+      <button id="run-btn" class="px-6 py-2 rounded text-sm font-medium text-white" style="background: var(--forest);">Run code</button>
+    </div>
+
+      </div>
+      <!-- /Lesson content -->
+
+    </div>
+  </section>
+
+
+  <!-- ===================== CODE PLAYGROUND ===================== -->
+  <section id="playground" class="w-full px-6 py-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <h2 class="display text-2xl" style="color: var(--forest-dark);">Code playground</h2>
+      <span id="pg-status" class="text-sm" style="color:var(--muted);"></span>
+    </div>
+    <p class="text-sm mb-4" style="color:var(--body);">
+      A real working editor. Add files on the left, write code in the middle, and watch it render on the
+      right as you type. Everything is saved in this browser, and the GitHub buttons below use these files.
+    </p>
+
+    <div class="rounded-lg border overflow-hidden" style="border-color: var(--line); background: var(--card);">
+      <div class="flex flex-wrap items-center gap-2 px-4 py-3 border-b" style="border-color: var(--line);">
+        <button id="pg-run" class="px-4 py-1.5 rounded text-white" style="background: var(--forest);">Run</button>
+        <label class="flex items-center gap-2" style="color:var(--body);">
+          <input id="pg-auto" type="checkbox" checked> Live preview
+        </label>
+        <button id="pg-copy" class="px-4 py-1.5 rounded border" style="border-color: var(--forest); color: var(--forest-dark);">Copy this file</button>
+        <button id="pg-download" class="px-4 py-1.5 rounded border" style="border-color: var(--line); color: var(--body);">Download this file</button>
+        <button id="pg-download-all" class="px-4 py-1.5 rounded border" style="border-color: var(--gold); color: var(--gold);">Download all files</button>
+        <button id="pg-reset" class="px-4 py-1.5 rounded border" style="border-color: var(--line); color: var(--muted);">Reset playground</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- File explorer -->
+        <aside class="md:col-span-3 border-b md:border-b-0 md:border-r p-3" style="border-color: var(--line);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold" style="color: var(--forest-dark);">Files</span>
+            <button id="pg-new-file" class="px-2 py-1 rounded border" style="border-color: var(--line); color: var(--body);">+ New</button>
+          </div>
+          <ul id="pg-file-list" class="space-y-1"></ul>
+          <p class="text-sm mt-3" style="color:var(--muted);">Click a file to edit it. index.html is the page that gets previewed.</p>
+        </aside>
+
+        <!-- Editor -->
+        <div class="md:col-span-5 border-b md:border-b-0 md:border-r p-3" style="border-color: var(--line);">
+          <div class="flex items-center justify-between mb-2">
+            <span id="pg-current-name" class="mono" style="color: var(--forest-dark);">index.html</span>
+            <span class="text-sm" style="color:var(--muted);">Ctrl/Cmd + S saves</span>
+          </div>
+          <textarea id="pg-editor" spellcheck="false" wrap="off"
+            class="w-full rounded border p-3 mono code-paper" style="height:26rem; border-color: var(--line); background: var(--field); color: var(--ink);"></textarea>
+        </div>
+
+        <!-- Output -->
+        <div class="md:col-span-4 p-3">
+          <div class="flex items-center gap-2 mb-2">
+            <button class="pg-out-tab px-3 py-1 rounded border active" data-out="preview" style="border-color: var(--line);">Preview</button>
+            <button class="pg-out-tab px-3 py-1 rounded border" data-out="console" style="border-color: var(--line);">Console</button>
+          </div>
+          <iframe id="pg-preview" title="Playground preview" class="w-full rounded border" style="height:26rem; border-color: var(--line);"></iframe>
+          <pre id="pg-console" class="hidden w-full rounded border p-3 mono overflow-auto"
+               style="height:26rem; border-color: var(--line); background: var(--field); color: var(--ink); white-space: pre-wrap;"></pre>
+        </div>
+      </div>
+
+      <!-- GitHub bridge -->
+      <div class="px-4 py-3 border-t flex flex-wrap items-center gap-2" style="border-color: var(--line);">
+        <span style="color:var(--body);">Send these files to GitHub:</span>
+        <button id="pg-gist" class="px-4 py-1.5 rounded border" style="border-color: var(--gold); color: var(--gold);">New Gist with playground</button>
+        <a id="pg-repo-open" href="https://github.com/" target="_blank" rel="noopener" class="px-4 py-1.5 rounded border inline-block" style="border-color: var(--line); color: var(--body);">Open my repo</a>
+        <a id="pg-repo-dev" href="https://github.dev/" target="_blank" rel="noopener" class="px-4 py-1.5 rounded border inline-block" style="border-color: var(--line); color: var(--body);">Edit repo in github.dev</a>
+        <button id="pg-to-vscode" class="px-4 py-1.5 rounded border" style="border-color: var(--forest); color: var(--forest-dark);">Copy all &amp; open vscode.dev</button>
+      </div>
+    </div>
+  </section>
+
+    </section>
+    <!-- /view-coding -->
+
+    <section id="view-files" class="app-view hidden">
+
+  <!-- ===================== DEV TOOLS: VS CODE & GITHUB ===================== -->
+  <section class="w-full px-6 py-8">
+    <h2 class="display text-2xl mb-2" style="color: var(--forest-dark);">Take your code further</h2>
+    <p class="text-sm mb-5" style="color:var(--body);">
+      Move the code you just wrote into a real editor, or push it to GitHub. These tools use the code
+      from the lesson tab you are currently on.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- VS Code -->
+      <div class="rounded-lg border p-5" style="background: var(--card); border-color: var(--line);">
+        <h3 class="display mb-2" style="color: var(--forest-dark);">Open in VS Code</h3>
+        <p class="text-sm mb-3" style="color:var(--body);">
+          Copy the current lesson code, then open it in VS Code for the Web or your installed desktop app.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button id="copy-code-btn" class="px-4 py-1.5 rounded border" style="border-color: var(--forest); color: var(--forest-dark);">Copy code</button>
+          <a id="vscode-web-link" href="https://vscode.dev/" target="_blank" rel="noopener" class="px-4 py-1.5 rounded border inline-block" style="border-color: var(--line); color: var(--body);">Open vscode.dev</a>
+          <a id="vscode-desktop-link" href="vscode://" class="px-4 py-1.5 rounded border inline-block" style="border-color: var(--line); color: var(--body);">Open desktop VS Code</a>
+          <button id="download-project-btn" class="px-4 py-1.5 rounded border" style="border-color: var(--gold); color: var(--gold);">Download whole project</button>
+        </div>
+        <p id="vscode-msg" class="text-sm mt-2" style="color:var(--muted);"></p>
+      </div>
+
+      <!-- GitHub -->
+      <div class="rounded-lg border p-5" style="background: var(--card); border-color: var(--line);">
+        <h3 class="display mb-2" style="color: var(--forest-dark);">Link with GitHub</h3>
+        <p class="text-sm mb-3" style="color:var(--body);">
+          Save your GitHub repository address once — it is remembered in this browser. Then open it,
+          edit it in github.dev, or publish the current lesson as a Gist.
+        </p>
+        <input id="github-repo-input" type="text" placeholder="https://github.com/your-name/your-repo"
+               class="w-full rounded border p-2 mb-3"
+               style="border-color: var(--line); background: var(--field); color: var(--ink);">
+        <div class="flex flex-wrap gap-2">
+          <button id="github-save-btn" class="px-4 py-1.5 rounded border" style="border-color: var(--forest); color: var(--forest-dark);">Save repo link</button>
+          <a id="github-open-link" href="https://github.com/" target="_blank" rel="noopener" class="px-4 py-1.5 rounded border inline-block" style="border-color: var(--line); color: var(--body);">Open repo</a>
+          <a id="github-dev-link" href="https://github.dev/" target="_blank" rel="noopener" class="px-4 py-1.5 rounded border inline-block" style="border-color: var(--line); color: var(--body);">Edit in github.dev</a>
+          <button id="github-gist-btn" class="px-4 py-1.5 rounded border" style="border-color: var(--gold); color: var(--gold);">New Gist with this code</button>
+        </div>
+        <p id="github-msg" class="text-sm mt-2" style="color:var(--muted);"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SAVED CODE ===================== -->
+  <section class="w-full px-6 py-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="display text-2xl" style="color: var(--forest-dark);">Your saved code</h2>
+      <button id="clear-saved-btn" class="text-xs underline hover:opacity-70" style="color:var(--muted);">Clear all saved</button>
+    </div>
+    <p class="text-sm mb-4" style="color:var(--body);">
+      Nothing here to start — click "Save code" on any lesson to add it to this table. Each row can be
+      downloaded as its own file or removed.
+    </p>
+    <div class="rounded-lg border overflow-hidden" style="border-color: var(--line);">
+      <table id="saved-table" class="w-full text-sm text-left">
+        <thead>
+          <tr style="background-color: var(--forest); color: white;">
+            <th class="px-4 py-3 font-medium">Lesson</th>
+            <th class="px-4 py-3 font-medium">Saved at</th>
+            <th class="px-4 py-3 font-medium">Preview</th>
+            <th class="px-4 py-3 font-medium">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="saved-table-body">
+          <tr id="saved-empty-row">
+            <td class="px-4 py-3" colspan="4" style="color:var(--muted);">No saved code yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+    </section>
+    <!-- /view-files -->
+
+    <section id="view-ai" class="app-view hidden">
+  <section class="w-full px-6 py-10">
+    <h2 class="display text-2xl mb-2" style="color: var(--forest-dark);">AI Plan</h2>
+    <p class="text-sm mb-5" style="color:var(--body);">
+      A lightweight, built-in planning helper — not a live AI model. Describe what you want to build,
+      and it will match keywords in your description to the lessons above and suggest an order to
+      tackle them in.
+    </p>
+    <div class="rounded-lg border p-5" style="background: var(--card); border-color: var(--line);">
+      <label for="ai-goal-input" class="text-xs uppercase tracking-wide mb-2 block" style="color:var(--muted);">What do you want to build?</label>
+      <textarea id="ai-goal-input" class="w-full h-24 rounded border p-3 text-sm" style="border-color: var(--line); background: var(--field); color: var(--ink);" placeholder="e.g. a page with a list of tasks and a button to add new ones"></textarea>
+      <button id="ai-plan-btn" class="mt-3 px-5 py-2 rounded text-sm font-medium text-white" style="background: var(--forest);">Get a plan</button>
+      <div id="ai-plan-output" class="mt-4 text-sm" style="color:var(--body);"></div>
+    </div>
+  </section>
+    </section>
+    <!-- /view-ai -->
+
+    <section id="view-notes" class="app-view hidden">
+  <section class="w-full px-6 py-10">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="display text-2xl" style="color: var(--forest-dark);">Notes</h2>
+      <span id="notes-status" class="text-xs" style="color:var(--muted);"></span>
+    </div>
+    <p class="text-sm mb-4" style="color:var(--body);">
+      Jot down anything worth remembering — reminders, snippets, things to try next. Saved in this
+      browser automatically as you type.
+    </p>
+    <textarea id="notes-input" class="w-full h-72 rounded border p-3 text-sm" style="border-color: var(--line); background: var(--field); color: var(--ink);" placeholder="Start typing..."></textarea>
+  </section>
+    </section>
+    <!-- /view-notes -->
+
+    <section id="view-settings" class="app-view hidden">
+  <section class="w-full px-6 py-10">
+    <h2 class="display text-2xl mb-5" style="color: var(--forest-dark);">Settings</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-lg border p-5" style="background: var(--card); border-color: var(--line);">
+        <h3 class="display mb-2" style="color: var(--forest-dark);">Appearance</h3>
+        <p class="text-sm mb-3" style="color:var(--body);">Switch between light and dark mode.</p>
+        <button id="theme-toggle-settings" class="px-4 py-1.5 rounded border" style="border-color: var(--line); color: var(--forest-dark);">
+          <span id="theme-toggle-settings-label">Dark mode</span>
+        </button>
+      </div>
+
+      <div class="rounded-lg border p-5" style="background: var(--card); border-color: var(--line);">
+        <h3 class="display mb-2" style="color: var(--forest-dark);">Progress</h3>
+        <p class="text-sm mb-3" style="color:var(--body);">Clear every lesson's saved code, quiz answers, and completion status.</p>
+        <button id="reset-progress-btn-settings" class="px-4 py-1.5 rounded border" style="border-color: var(--line); color: var(--muted);">Reset all progress</button>
+      </div>
+
+      <div class="rounded-lg border p-5" style="background: var(--card); border-color: var(--line);">
+        <h3 class="display mb-2" style="color: var(--forest-dark);">Saved files</h3>
+        <p class="text-sm mb-3" style="color:var(--body);">Remove every snapshot from the Files tab's saved-code table.</p>
+        <button id="clear-saved-btn-settings" class="px-4 py-1.5 rounded border" style="border-color: var(--line); color: var(--muted);">Clear all saved files</button>
+      </div>
+
+      <div class="rounded-lg border p-5" style="background: var(--card); border-color: var(--line);">
+        <h3 class="display mb-2" style="color: var(--forest-dark);">Notes</h3>
+        <p class="text-sm mb-3" style="color:var(--body);">Erase everything in the Notes tab.</p>
+        <button id="clear-notes-btn" class="px-4 py-1.5 rounded border" style="border-color: var(--line); color: var(--muted);">Clear notes</button>
+      </div>
+    </div>
+  </section>
+    </section>
+    <!-- /view-settings -->
+    </main>
+  </div>
+  <!-- /app-shell -->
+
+  <footer class="border-t mt-6" style="border-color: var(--line);">
+    <div class="w-full px-6 py-6 text-xs" style="color:var(--muted);">
+      Learn to Code — a practice space. Edit anything, click Run, see what happens.
+    </div>
+  </footer>
+
+<script>
+  const LESSON_IDS = ['html','css','js','arrays','objects','dom'];
+
+  // Correct answer index (0-based) for each lesson's two quiz questions.
+  const QUIZ_ANSWERS = {
+    html:    [1, 1],
+    css:     [1, 0],
+    js:      [0, 1],
+    arrays:  [1, 0],
+    objects: [1, 1],
+    dom:     [1, 1]
+  };
+
+  const LESSON_LABELS = {
+    html: 'HTML', css: 'CSS', js: 'JavaScript',
+    arrays: 'Arrays & Loops', objects: 'Objects', dom: 'DOM & Events'
+  };
+
+  const FILE_EXT = {
+    html: 'html', css: 'css', js: 'js',
+    arrays: 'js', objects: 'js', dom: 'js'
+  };
+
+  function downloadText(filename, text) {
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // --- VS Code-style editor behavior: auto-closing pairs/tags, smart Tab, smart Enter ---
+  function enhanceCodeEditor(textarea, opts) {
+    opts = opts || {};
+    const PAIRS = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'", '`': '`' };
+    const CLOSERS = new Set(Object.values(PAIRS));
+    const VOID_TAGS = new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+
+    function autoCloseTagsActive() {
+      return typeof opts.autoCloseTags === 'function' ? opts.autoCloseTags() : !!opts.autoCloseTags;
+    }
+    function fireInput() {
+      textarea.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    textarea.addEventListener('keydown', function (e) {
+      const s = textarea.selectionStart, en = textarea.selectionEnd;
+      const val = textarea.value;
+
+      // Tab / Shift+Tab — indent or outdent, aware of multi-line selections
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const blockStart = val.lastIndexOf('\n', s - 1) + 1;
+        const selectsMultipleLines = s !== en && val.slice(s, en).includes('\n');
+        if (e.shiftKey) {
+          const before = val.slice(0, blockStart);
+          const block = val.slice(blockStart, en);
+          const after = val.slice(en);
+          let removedFromFirstLine = 0;
+          const outdented = block.replace(/^(  |\t)/, function (m) { removedFromFirstLine = m.length; return ''; })
+                                  .replace(/\n(  |\t)/g, '\n');
+          textarea.value = before + outdented + after;
+          textarea.selectionStart = Math.max(blockStart, s - removedFromFirstLine);
+          textarea.selectionEnd = blockStart + outdented.length;
+        } else if (selectsMultipleLines) {
+          const before = val.slice(0, blockStart);
+          const block = val.slice(blockStart, en);
+          const after = val.slice(en);
+          const indented = block.replace(/^/gm, '  ');
+          textarea.value = before + indented + after;
+          textarea.selectionStart = s + 2;
+          textarea.selectionEnd = blockStart + indented.length;
+        } else {
+          textarea.value = val.slice(0, s) + '  ' + val.slice(en);
+          textarea.selectionStart = textarea.selectionEnd = s + 2;
+        }
+        fireInput();
+        return;
+      }
+
+      // Typing an opening pair char: wrap the selection, or insert both halves
+      if (PAIRS[e.key]) {
+        if (s !== en) {
+          e.preventDefault();
+          const sel = val.slice(s, en);
+          textarea.value = val.slice(0, s) + e.key + sel + PAIRS[e.key] + val.slice(en);
+          textarea.selectionStart = s + 1;
+          textarea.selectionEnd = s + 1 + sel.length;
+          fireInput();
+          return;
+        }
+        const isQuote = e.key === '"' || e.key === "'" || e.key === '`';
+        const precededByWordChar = /[A-Za-z0-9_]/.test(val[s - 1] || '');
+        if (!(isQuote && precededByWordChar)) {
+          e.preventDefault();
+          textarea.value = val.slice(0, s) + e.key + PAIRS[e.key] + val.slice(en);
+          textarea.selectionStart = textarea.selectionEnd = s + 1;
+          fireInput();
+          return;
+        }
+      }
+
+      // Typing a closing char right where one already sits: step over it instead of duplicating
+      if (CLOSERS.has(e.key) && s === en && val[s] === e.key) {
+        e.preventDefault();
+        textarea.selectionStart = textarea.selectionEnd = s + 1;
+        return;
+      }
+
+      // Backspace between an empty pair removes both halves together
+      if (e.key === 'Backspace' && s === en && s > 0 && PAIRS[val[s - 1]] === val[s]) {
+        e.preventDefault();
+        textarea.value = val.slice(0, s - 1) + val.slice(s + 1);
+        textarea.selectionStart = textarea.selectionEnd = s - 1;
+        fireInput();
+        return;
+      }
+
+      // Enter right inside an empty {}, [] or () opens a new indented line and drops the closer below
+      if (e.key === 'Enter' && s === en && s > 0) {
+        const prev = val[s - 1], next = val[s];
+        if ((prev === '{' || prev === '[' || prev === '(') && PAIRS[prev] === next) {
+          e.preventDefault();
+          textarea.value = val.slice(0, s) + '\n  \n' + val.slice(s);
+          textarea.selectionStart = textarea.selectionEnd = s + 3;
+          fireInput();
+          return;
+        }
+      }
+
+      // Auto-close an HTML tag right after typing its '>'
+      if (e.key === '>' && autoCloseTagsActive()) {
+        const before = val.slice(0, s);
+        const m = before.match(/<([a-zA-Z][a-zA-Z0-9-]*)(?:\s[^<>]*)?$/);
+        if (m && !/\/\s*$/.test(before)) {
+          const tag = m[1];
+          if (!VOID_TAGS.has(tag.toLowerCase())) {
+            e.preventDefault();
+            textarea.value = before + '>' + '</' + tag + '>' + val.slice(en);
+            textarea.selectionStart = textarea.selectionEnd = s + 1;
+            fireInput();
+            return;
+          }
+        }
+      }
+    });
+  }
+
+  // --- Tab switching ---
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const lessons = document.querySelectorAll('.lesson');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      lessons.forEach(l => l.classList.add('hidden'));
+      document.getElementById('lesson-' + btn.dataset.lesson).classList.remove('hidden');
+      runCurrent();
+    });
+  });
+
+  // --- Decode the placeholder HTML entities we typed in the HTML textarea ---
+  function decodeHTML(str) {
+    const t = document.createElement('textarea');
+    t.innerHTML = str;
+    return t.value;
+  }
+
+  // --- Runners for each lesson ---
+  function runHTML() {
+    const code = decodeHTML(document.getElementById('html-input').value);
+    document.getElementById('html-preview').srcdoc =
+      `<body style="font-family:sans-serif; padding:16px;">${code}</body>`;
+  }
+
+  function runCSS() {
+    const css = document.getElementById('css-input').value;
+    const html = decodeHTML(document.getElementById('html-input').value) || `
+      <h1>Sample heading</h1>
+      <p>Sample paragraph text so you can see how styles apply.
+      Here is a <span class="highlight">highlighted phrase</span> to style too.</p>
+    `;
+    document.getElementById('css-preview').srcdoc = `
+      <style>${css}</style>
+      ${html}
+    `;
+  }
+
+  function runJS() {
+    const js = document.getElementById('js-input').value;
+    document.getElementById('js-preview').srcdoc = `
+      <body style="font-family:sans-serif; padding:16px;">
+        <button id="btn">Click me</button>
+        <p>Count: <span id="output">0</span></p>
+        <script>${js}<\/script>
+      </body>
+    `;
+  }
+
+  function runArrays() {
+    const js = document.getElementById('arrays-input').value;
+    document.getElementById('arrays-preview').srcdoc = `
+      <body style="font-family:sans-serif; padding:16px;">
+        <ul id="list"></ul>
+        <script>${js}<\/script>
+      </body>
+    `;
+  }
+
+  function runObjects() {
+    const js = document.getElementById('objects-input').value;
+    document.getElementById('objects-preview').srcdoc = `
+      <body style="font-family:sans-serif; padding:16px;">
+        <p id="output"></p>
+        <script>${js}<\/script>
+      </body>
+    `;
+  }
+
+  function runDom() {
+    const js = document.getElementById('dom-input').value;
+    document.getElementById('dom-preview').srcdoc = `
+      <body style="font-family:sans-serif; padding:16px;">
+        <style>
+          #box { width:100px; height:100px; background:#ddd; border-radius:8px;
+                 display:flex; align-items:center; justify-content:center;
+                 cursor:pointer; user-select:none; color:#23281f; }
+          #box.on { background:#a6752c; color:#fff; }
+        </style>
+        <div id="box">click me</div>
+        <script>${js}<\/script>
+      </body>
+    `;
+  }
+
+  const RUNNERS = {
+    html: runHTML, css: runCSS, js: runJS,
+    arrays: runArrays, objects: runObjects, dom: runDom
+  };
+
+  function runCurrent() {
+    const active = document.querySelector('.tab-btn.active').dataset.lesson;
+    RUNNERS[active]();
+  }
+
+  document.getElementById('run-btn').addEventListener('click', runCurrent);
+
+  // Live-update as you type too, not just on Run click
+  LESSON_IDS.forEach(id => {
+    document.getElementById(id + '-input').addEventListener('input', () => {
+      runCurrent();
+      saveCode(id);
+    });
+  });
+
+  // Editors get VS Code-style auto-closing brackets/quotes/tags and smart Tab indent
+  LESSON_IDS.forEach(id => {
+    enhanceCodeEditor(document.getElementById(id + '-input'), { autoCloseTags: id === 'html' });
+  });
+
+  // Keep each code box's height matched to its preview, even after a manual (vertical) resize,
+  // so the two-column grid never falls out of alignment.
+  function syncPreviewHeight(editorEl, previewEls) {
+    if (!editorEl || !window.ResizeObserver) return;
+    const previews = (Array.isArray(previewEls) ? previewEls : [previewEls]).filter(Boolean);
+    if (!previews.length) return;
+    const ro = new ResizeObserver(entries => {
+      const h = entries[0].contentRect.height;
+      previews.forEach(p => { p.style.height = h + 'px'; });
+    });
+    ro.observe(editorEl);
+  }
+
+  LESSON_IDS.forEach(id => {
+    syncPreviewHeight(document.getElementById(id + '-input'), document.getElementById(id + '-preview'));
+  });
+
+  // --- localStorage: remember each lesson's default code, saved code, and progress ---
+  const STORAGE_PREFIX = 'learn2code:';
+  const DEFAULT_CODE = {};
+
+  LESSON_IDS.forEach(id => {
+    const el = document.getElementById(id + '-input');
+    DEFAULT_CODE[id] = el.value; // captured before any localStorage restore
+    const saved = localStorage.getItem(STORAGE_PREFIX + 'code:' + id);
+    if (saved !== null) el.value = saved;
+  });
+
+  function saveCode(id) {
+    const el = document.getElementById(id + '-input');
+    try {
+      localStorage.setItem(STORAGE_PREFIX + 'code:' + id, el.value);
+    } catch (e) { /* storage unavailable — lesson still works, just won't persist */ }
+  }
+
+  function loadProgress() {
+    try {
+      const raw = localStorage.getItem(STORAGE_PREFIX + 'progress');
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveProgress(progress) {
+    try {
+      localStorage.setItem(STORAGE_PREFIX + 'progress', JSON.stringify(progress));
+    } catch (e) { /* ignore */ }
+  }
+
+  function loadQuizState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_PREFIX + 'quiz');
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveQuizState(state) {
+    try {
+      localStorage.setItem(STORAGE_PREFIX + 'quiz', JSON.stringify(state));
+    } catch (e) { /* ignore */ }
+  }
+
+  let progress = loadProgress();
+  let quizState = loadQuizState(); // { lessonId: [selectedIndex0, selectedIndex1] }
+
+  function updateProgressUI() {
+    const total = LESSON_IDS.length;
+    const done = LESSON_IDS.filter(id => progress[id]).length;
+    document.getElementById('progress-label').textContent = `${done} of ${total} lessons complete`;
+    document.getElementById('progress-fill').style.width = (done / total * 100) + '%';
+    LESSON_IDS.forEach(id => {
+      const dot = document.getElementById('dot-' + id);
+      dot.classList.toggle('hidden', !progress[id]);
+    });
+  }
+
+  function checkLessonComplete(id) {
+    const el = document.getElementById(id + '-input');
+    const edited = el.value.trim() !== DEFAULT_CODE[id].trim();
+    const answers = quizState[id];
+    const quizCorrect = Array.isArray(answers) &&
+      answers.length === QUIZ_ANSWERS[id].length &&
+      answers.every((a, i) => a === QUIZ_ANSWERS[id][i]);
+
+    const msg = document.getElementById('check-msg-' + id);
+    if (edited && quizCorrect) {
+      progress[id] = true;
+      msg.textContent = "Nice work — you've edited the code and passed the quiz. Lesson complete!";
+      msg.style.color = 'var(--ok)';
+    } else if (!edited && !quizCorrect) {
+      msg.textContent = 'Try editing the code above and answering the quiz below to complete this lesson.';
+      msg.style.color = 'var(--muted)';
+    } else if (!edited) {
+      msg.textContent = "Quiz looks good — now try changing the code above too.";
+      msg.style.color = 'var(--gold)';
+    } else {
+      msg.textContent = "Code looks changed — now answer the quiz below to finish the lesson.";
+      msg.style.color = 'var(--gold)';
+    }
+    saveProgress(progress);
+    updateProgressUI();
+  }
+
+  document.querySelectorAll('.check-btn').forEach(btn => {
+    btn.addEventListener('click', () => checkLessonComplete(btn.dataset.lesson));
+  });
+
+  document.querySelectorAll('.reset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.lesson;
+      document.getElementById(id + '-input').value = DEFAULT_CODE[id];
+      saveCode(id);
+      runCurrent();
+      const msg = document.getElementById('check-msg-' + id);
+      msg.textContent = 'Code reset to the original example.';
+      msg.style.color = 'var(--muted)';
+    });
+  });
+
+  // --- Download current code as a file ---
+  document.querySelectorAll('.download-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.lesson;
+      const code = document.getElementById(id + '-input').value;
+      const filename = `${id}-lesson.${FILE_EXT[id]}`;
+      downloadText(filename, code);
+    });
+  });
+
+  // --- Saved code table (no demo rows — only what the user actually saves) ---
+  const SAVED_KEY = STORAGE_PREFIX + 'saved';
+
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(SAVED_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+
+  function persistSaved(list) {
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+    } catch (e) { /* ignore */ }
+  }
+
+  let savedEntries = loadSaved();
+
+  function renderSavedTable() {
+    const body = document.getElementById('saved-table-body');
+    body.innerHTML = '';
+    if (savedEntries.length === 0) {
+      const row = document.createElement('tr');
+      row.id = 'saved-empty-row';
+      row.innerHTML = `<td class="px-4 py-3" colspan="4" style="color:var(--muted);">No saved code yet.</td>`;
+      body.appendChild(row);
+      return;
+    }
+    savedEntries.forEach((entry, index) => {
+      const row = document.createElement('tr');
+      row.className = 'border-t';
+      row.style.borderColor = 'var(--line)';
+      const snippet = entry.code.trim().split('\n')[0].slice(0, 40);
+      const when = new Date(entry.savedAt).toLocaleString();
+      row.innerHTML = `
+        <td class="px-4 py-3">${LESSON_LABELS[entry.lesson] || entry.lesson}</td>
+        <td class="px-4 py-3" style="color:var(--body);">${when}</td>
+        <td class="px-4 py-3 mono" style="color:var(--body);">${snippet}${entry.code.trim().length > 40 ? '…' : ''}</td>
+        <td class="px-4 py-3">
+          <button class="saved-download-btn underline mr-3" data-index="${index}" style="color: var(--forest-dark);">Download</button>
+          <button class="saved-delete-btn underline" data-index="${index}" style="color: var(--err);">Delete</button>
+        </td>
+      `;
+      body.appendChild(row);
+    });
+
+    body.querySelectorAll('.saved-download-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const entry = savedEntries[parseInt(b.dataset.index, 10)];
+        if (!entry) return;
+        downloadText(`${entry.lesson}-saved-${entry.savedAt}.${FILE_EXT[entry.lesson]}`, entry.code);
+      });
+    });
+    body.querySelectorAll('.saved-delete-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        savedEntries.splice(parseInt(b.dataset.index, 10), 1);
+        persistSaved(savedEntries);
+        renderSavedTable();
+      });
+    });
+  }
+
+  document.querySelectorAll('.save-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.lesson;
+      const code = document.getElementById(id + '-input').value;
+      savedEntries.push({ lesson: id, code, savedAt: Date.now() });
+      persistSaved(savedEntries);
+      renderSavedTable();
+      const msg = document.getElementById('check-msg-' + id);
+      msg.textContent = 'Saved — see it in the "Your saved code" table below.';
+      msg.style.color = 'var(--ok)';
+    });
+  });
+
+  document.getElementById('clear-saved-btn').addEventListener('click', () => {
+    if (savedEntries.length === 0) return;
+    if (!confirm('Delete all saved code entries? This cannot be undone.')) return;
+    savedEntries = [];
+    persistSaved(savedEntries);
+    renderSavedTable();
+  });
+
+  renderSavedTable();
+
+  // --- Quiz checking ---
+  document.querySelectorAll('.quiz-check-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.lesson;
+      const block = document.querySelector(`.quiz-block[data-lesson="${id}"]`);
+      const questions = block.querySelectorAll('.quiz-q');
+      const selected = [];
+      let allAnswered = true;
+
+      questions.forEach((qEl) => {
+        const qIndex = parseInt(qEl.dataset.q, 10);
+        const checked = qEl.querySelector('input[type="radio"]:checked');
+        // Clear old highlight
+        qEl.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.classList.remove('correct', 'incorrect');
+        });
+        if (!checked) {
+          allAnswered = false;
+          selected[qIndex] = undefined;
+          return;
+        }
+        const val = parseInt(checked.value, 10);
+        selected[qIndex] = val;
+        const correctVal = QUIZ_ANSWERS[id][qIndex];
+        const options = qEl.querySelectorAll('.quiz-option');
+        options.forEach((opt, i) => {
+          if (i === correctVal) opt.classList.add('correct');
+          else if (i === val && val !== correctVal) opt.classList.add('incorrect');
+        });
+      });
+
+      const msg = document.getElementById('quiz-msg-' + id);
+      if (!allAnswered) {
+        msg.textContent = 'Pick an answer for every question first.';
+        msg.style.color = 'var(--muted)';
+        return;
+      }
+
+      quizState[id] = selected;
+      saveQuizState(quizState);
+
+      const correctCount = selected.filter((v, i) => v === QUIZ_ANSWERS[id][i]).length;
+      if (correctCount === QUIZ_ANSWERS[id].length) {
+        msg.textContent = 'All correct! Click "Check my work" above to mark this lesson complete.';
+        msg.style.color = 'var(--ok)';
+      } else {
+        msg.textContent = `${correctCount} of ${QUIZ_ANSWERS[id].length} correct — the right answer is highlighted in green.`;
+        msg.style.color = 'var(--err)';
+      }
+    });
+  });
+
+  // Restore any previously-chosen quiz answers into the radio buttons
+  LESSON_IDS.forEach(id => {
+    const answers = quizState[id];
+    if (!Array.isArray(answers)) return;
+    answers.forEach((val, qIndex) => {
+      if (val === undefined) return;
+      const input = document.querySelector(`input[name="quiz-${id}-${qIndex}"][value="${val}"]`);
+      if (input) input.checked = true;
+    });
+  });
+
+  // --- Reset all progress ---
+  document.getElementById('reset-progress-btn').addEventListener('click', () => {
+    if (!confirm('Reset all saved code and quiz progress? This cannot be undone.')) return;
+    LESSON_IDS.forEach(id => {
+      localStorage.removeItem(STORAGE_PREFIX + 'code:' + id);
+      document.getElementById(id + '-input').value = DEFAULT_CODE[id];
+      document.getElementById('check-msg-' + id).textContent = '';
+      document.querySelectorAll(`input[name^="quiz-${id}-"]`).forEach(r => r.checked = false);
+      document.querySelectorAll(`.quiz-block[data-lesson="${id}"] .quiz-option`).forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      document.getElementById('quiz-msg-' + id).textContent = '';
+    });
+    localStorage.removeItem(STORAGE_PREFIX + 'progress');
+    localStorage.removeItem(STORAGE_PREFIX + 'quiz');
+    progress = {};
+    quizState = {};
+    updateProgressUI();
+    runCurrent();
+  });
+
+
+  // ===================== DARK MODE =====================
+  const THEME_KEY = STORAGE_PREFIX + 'theme';
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeLabel = document.getElementById('theme-toggle-label');
+
+  function applyTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    themeLabel.textContent = mode === 'dark' ? 'Light mode' : 'Dark mode';
+    themeToggle.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+  }
+
+  (function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+    if (!saved) {
+      saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    applyTheme(saved);
+  })();
+
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  // ===================== VS CODE & GITHUB =====================
+  function currentLesson() {
+    return document.querySelector('.tab-btn.active').dataset.lesson;
+  }
+  function currentCode() {
+    return document.getElementById(currentLesson() + '-input').value;
+  }
+  function setMsg(el, text, colorVar) {
+    el.textContent = text;
+    el.style.color = colorVar || 'var(--muted)';
+  }
+
+  const vscodeMsg = document.getElementById('vscode-msg');
+  const githubMsg = document.getElementById('github-msg');
+
+  document.getElementById('copy-code-btn').addEventListener('click', async () => {
+    const code = currentCode();
+    try {
+      await navigator.clipboard.writeText(code);
+      setMsg(vscodeMsg, 'Copied the ' + LESSON_LABELS[currentLesson()] + ' code. Paste it into VS Code.', 'var(--ok)');
+    } catch (e) {
+      setMsg(vscodeMsg, 'Copying was blocked by the browser — select the code and copy it manually.', 'var(--err)');
+    }
+  });
+
+  // Build one runnable project file from all six lessons
+  function buildProjectHTML() {
+    const html = decodeHTML(document.getElementById('html-input').value);
+    const css = document.getElementById('css-input').value;
+    const js = [
+      '// --- Lesson 3: JavaScript ---', document.getElementById('js-input').value,
+      '', '// --- Lesson 4: Arrays & Loops ---', document.getElementById('arrays-input').value,
+      '', '// --- Lesson 5: Objects ---', document.getElementById('objects-input').value,
+      '', '// --- Lesson 6: DOM & Events ---', document.getElementById('dom-input').value
+    ].join('\n');
+    return [
+      '<!DOCTYPE html>', '<html lang="en">', '<head>', '<meta charset="UTF-8">',
+      '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+      '<title>My project</title>', '<style>', css, '</style>', '</head>', '<body>',
+      html, '<button id="btn">Click me</button>', '<p>Count: <span id="output">0</span></p>',
+      '<ul id="list"></ul>', '<div id="box">click me</div>',
+      '<script>', js, '<' + '/script>', '</body>', '</html>'
+    ].join('\n');
+  }
+
+  document.getElementById('download-project-btn').addEventListener('click', () => {
+    downloadText('my-project.html', buildProjectHTML());
+    setMsg(vscodeMsg, 'Downloaded my-project.html — open that file in VS Code to keep building.', 'var(--ok)');
+  });
+
+  const repoInput = document.getElementById('github-repo-input');
+  const openLink = document.getElementById('github-open-link');
+  const devLink = document.getElementById('github-dev-link');
+  const REPO_KEY = STORAGE_PREFIX + 'githubRepo';
+
+  function applyRepo(url) {
+    const clean = (url || '').trim().replace(/\/+$/, '');
+    if (/^https:\/\/github\.com\/[^\/]+\/[^\/]+$/.test(clean)) {
+      openLink.href = clean;
+      devLink.href = clean.replace('https://github.com/', 'https://github.dev/');
+      return true;
+    }
+    openLink.href = 'https://github.com/';
+    devLink.href = 'https://github.dev/';
+    return false;
+  }
+
+  (function initRepo() {
+    let saved = null;
+    try { saved = localStorage.getItem(REPO_KEY); } catch (e) {}
+    if (saved) { repoInput.value = saved; applyRepo(saved); }
+  })();
+
+  document.getElementById('github-save-btn').addEventListener('click', () => {
+    const value = repoInput.value.trim();
+    if (!applyRepo(value)) {
+      setMsg(githubMsg, 'Use the full address, like https://github.com/your-name/your-repo', 'var(--err)');
+      return;
+    }
+    try { localStorage.setItem(REPO_KEY, value); } catch (e) {}
+    setMsg(githubMsg, 'Saved. "Open repo" and "Edit in github.dev" now point at your repository.', 'var(--ok)');
+  });
+
+  document.getElementById('github-gist-btn').addEventListener('click', async () => {
+    const code = currentCode();
+    try { await navigator.clipboard.writeText(code); } catch (e) {}
+    window.open('https://gist.github.com/', '_blank', 'noopener');
+    setMsg(githubMsg, 'Your code was copied and a new Gist page opened — paste it there and save.', 'var(--ok)');
+  });
+
+  // Ctrl/Cmd + Enter runs the current lesson
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      runCurrent();
+    }
+  });
+
+
+  // ===================== CODE PLAYGROUND =====================
+  const PG_KEY = STORAGE_PREFIX + 'playground';
+  const PG_DEFAULT = {
+    active: 'index.html',
+    files: {
+      'index.html': [
+        '<!DOCTYPE html>',
+        '<html lang="en">',
+        '<head>',
+        '  <meta charset="UTF-8">',
+        '  <title>My page</title>',
+        '  <link rel="stylesheet" href="styles.css">',
+        '</head>',
+        '<body>',
+        '  <h1>Hello from the playground</h1>',
+        '  <p>Edit the files on the left and watch this change.</p>',
+        '  <button id="go">Click me</button>',
+        '  <p id="out"></p>',
+        '  <script src="script.js"><' + '/script>',
+        '</body>',
+        '</html>'
+      ].join('\n'),
+      'styles.css': [
+        'body { font-family: system-ui, sans-serif; margin: 24px; color: #23281f; }',
+        'h1 { color: #22452f; }',
+        'button { padding: 8px 14px; border-radius: 6px; border: 1px solid #22452f; cursor: pointer; }'
+      ].join('\n'),
+      'script.js': [
+        'let clicks = 0;',
+        'document.getElementById("go").addEventListener("click", function () {',
+        '  clicks = clicks + 1;',
+        '  document.getElementById("out").textContent = "Clicks: " + clicks;',
+        '  console.log("clicked", clicks);',
+        '});'
+      ].join('\n')
+    }
+  };
+
+  let pg = JSON.parse(JSON.stringify(PG_DEFAULT));
+  try {
+    const raw = localStorage.getItem(PG_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.files && Object.keys(parsed.files).length) pg = parsed;
+    }
+  } catch (e) {}
+
+  const pgEditor = document.getElementById('pg-editor');
+  const pgList = document.getElementById('pg-file-list');
+  const pgName = document.getElementById('pg-current-name');
+  const pgFrame = document.getElementById('pg-preview');
+  const pgConsole = document.getElementById('pg-console');
+  const pgStatus = document.getElementById('pg-status');
+  const pgAuto = document.getElementById('pg-auto');
+
+  function pgSave(message) {
+    try { localStorage.setItem(PG_KEY, JSON.stringify(pg)); } catch (e) {}
+    pgStatus.textContent = message || 'Saved just now';
+    pgStatus.style.color = 'var(--ok)';
+  }
+
+  function pgRenderFiles() {
+    pgList.innerHTML = '';
+    Object.keys(pg.files).sort().forEach(function (name) {
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between gap-1';
+      const btn = document.createElement('button');
+      btn.textContent = name;
+      btn.className = 'mono flex-1 text-left px-2 py-1 rounded border';
+      btn.style.borderColor = 'var(--line)';
+      if (name === pg.active) {
+        btn.style.background = 'var(--forest)';
+        btn.style.color = '#fff';
+      } else {
+        btn.style.color = 'var(--body)';
+      }
+      btn.addEventListener('click', function () { pgOpen(name); });
+      const del = document.createElement('button');
+      del.textContent = '×';
+      del.title = 'Delete ' + name;
+      del.className = 'px-2 py-1 rounded border';
+      del.style.borderColor = 'var(--line)';
+      del.style.color = 'var(--err)';
+      del.addEventListener('click', function () {
+        if (Object.keys(pg.files).length === 1) { pgSave('You need at least one file.'); return; }
+        if (!confirm('Delete ' + name + '?')) return;
+        delete pg.files[name];
+        if (pg.active === name) pg.active = Object.keys(pg.files)[0];
+        pgRenderFiles(); pgOpen(pg.active); pgSave('Deleted ' + name); pgRun();
+      });
+      li.appendChild(btn); li.appendChild(del);
+      pgList.appendChild(li);
+    });
+  }
+
+  function pgOpen(name) {
+    pg.files[pg.active] = pgEditor.value;
+    pg.active = name;
+    pgEditor.value = pg.files[name];
+    pgName.textContent = name;
+    pgRenderFiles();
+    pgSave('Opened ' + name);
+  }
+
+  function pgBuildDocument() {
+    let html = pg.files['index.html'];
+    if (html === undefined) {
+      const first = Object.keys(pg.files).find(function (f) { return /\.html?$/i.test(f); });
+      html = first ? pg.files[first] : '<p>Add an index.html file to see a preview.</p>';
+    }
+    // Inline local stylesheets
+    html = html.replace(/<link[^>]*href=["']([^"']+\.css)["'][^>]*>/gi, function (tag, href) {
+      const file = href.replace(/^\.\//, '');
+      return pg.files[file] !== undefined ? '<style>\n' + pg.files[file] + '\n</style>' : tag;
+    });
+    // Inline local scripts
+    html = html.replace(/<script[^>]*src=["']([^"']+\.js)["'][^>]*><\/script>/gi, function (tag, src) {
+      const file = src.replace(/^\.\//, '');
+      return pg.files[file] !== undefined ? '<scr' + 'ipt>\n' + pg.files[file] + '\n</scr' + 'ipt>' : tag;
+    });
+    const hook = '<scr' + 'ipt>(function(){' +
+      'function send(kind,args){try{parent.postMessage({source:"pg-console",kind:kind,' +
+      'text:Array.prototype.map.call(args,function(a){try{return typeof a==="object"?JSON.stringify(a):String(a);}catch(e){return String(a);}}).join(" ")},"*");}catch(e){}}' +
+      '["log","info","warn","error"].forEach(function(k){var o=console[k];console[k]=function(){send(k,arguments);o&&o.apply(console,arguments);};});' +
+      'window.addEventListener("error",function(e){send("error",[e.message]);});' +
+      '})();</scr' + 'ipt>';
+    return html.replace(/<\/head>/i, hook + '</head>').indexOf(hook) > -1
+      ? html.replace(/<\/head>/i, hook + '</head>')
+      : hook + html;
+  }
+
+  function pgRun() {
+    pg.files[pg.active] = pgEditor.value;
+    pgConsole.textContent = '';
+    pgFrame.srcdoc = pgBuildDocument();
+  }
+
+  window.addEventListener('message', function (e) {
+    const d = e.data;
+    if (!d || d.source !== 'pg-console') return;
+    const line = document.createElement('div');
+    line.textContent = (d.kind === 'error' ? '⛔ ' : d.kind === 'warn' ? '⚠ ' : '› ') + d.text;
+    if (d.kind === 'error') line.style.color = 'var(--err)';
+    if (d.kind === 'warn') line.style.color = 'var(--gold)';
+    pgConsole.appendChild(line);
+  });
+
+  document.querySelectorAll('.pg-out-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.pg-out-tab').forEach(function (t) {
+        t.classList.remove('active');
+        t.style.background = '';
+        t.style.color = 'var(--body)';
+      });
+      tab.classList.add('active');
+      tab.style.background = 'var(--forest)';
+      tab.style.color = '#fff';
+      const showPreview = tab.dataset.out === 'preview';
+      pgFrame.classList.toggle('hidden', !showPreview);
+      pgConsole.classList.toggle('hidden', showPreview);
+    });
+  });
+
+  let pgTimer = null;
+  pgEditor.addEventListener('input', function () {
+    pg.files[pg.active] = pgEditor.value;
+    clearTimeout(pgTimer);
+    pgTimer = setTimeout(function () {
+      pgSave('Saved just now');
+      if (pgAuto.checked) pgRun();
+    }, 400);
+  });
+
+  enhanceCodeEditor(pgEditor, { autoCloseTags: () => /\.html?$/i.test(pg.active) });
+  syncPreviewHeight(pgEditor, [pgFrame, pgConsole]);
+
+  pgEditor.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      pg.files[pg.active] = pgEditor.value;
+      pgSave('Saved ' + pg.active);
+      pgRun();
+    }
+  });
+
+  document.getElementById('pg-run').addEventListener('click', pgRun);
+
+  document.getElementById('pg-new-file').addEventListener('click', function () {
+    const name = (prompt('File name (for example page.html, extra.css, app.js)') || '').trim();
+    if (!name) return;
+    if (!/^[\w.-]+\.(html?|css|js|json|txt|md)$/i.test(name)) {
+      pgSave('Use a simple name ending in .html, .css, .js, .json, .txt or .md');
+      pgStatus.style.color = 'var(--err)';
+      return;
+    }
+    if (pg.files[name] !== undefined) { pgOpen(name); return; }
+    pg.files[name] = '';
+    pgOpen(name);
+    pgSave('Created ' + name);
+  });
+
+  document.getElementById('pg-copy').addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(pgEditor.value);
+      pgSave('Copied ' + pg.active + ' to your clipboard');
+    } catch (err) {
+      pgStatus.textContent = 'Copying was blocked — select the text and copy manually.';
+      pgStatus.style.color = 'var(--err)';
+    }
+  });
+
+  document.getElementById('pg-download').addEventListener('click', function () {
+    downloadText(pg.active, pgEditor.value);
+    pgSave('Downloaded ' + pg.active);
+  });
+
+  document.getElementById('pg-download-all').addEventListener('click', function () {
+    pg.files[pg.active] = pgEditor.value;
+    Object.keys(pg.files).forEach(function (name, i) {
+      setTimeout(function () { downloadText(name, pg.files[name]); }, i * 300);
+    });
+    pgSave('Downloading every file');
+  });
+
+  document.getElementById('pg-reset').addEventListener('click', function () {
+    if (!confirm('Reset the playground back to the starter files?')) return;
+    pg = JSON.parse(JSON.stringify(PG_DEFAULT));
+    pgRenderFiles();
+    pgEditor.value = pg.files[pg.active];
+    pgName.textContent = pg.active;
+    pgSave('Playground reset');
+    pgRun();
+  });
+
+  function pgAllFilesText() {
+    pg.files[pg.active] = pgEditor.value;
+    return Object.keys(pg.files).sort().map(function (name) {
+      return '/* ===== ' + name + ' ===== */\n' + pg.files[name];
+    }).join('\n\n');
+  }
+
+  document.getElementById('pg-gist').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(pgAllFilesText()); } catch (e) {}
+    window.open('https://gist.github.com/', '_blank', 'noopener');
+    pgSave('All files copied — paste them into the new Gist page that opened.');
+  });
+
+  document.getElementById('pg-to-vscode').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(pgAllFilesText()); } catch (e) {}
+    window.open('https://vscode.dev/', '_blank', 'noopener');
+    pgSave('All files copied — paste them into VS Code for the Web.');
+  });
+
+  // Keep the playground GitHub links in step with the saved repository address
+  const pgRepoOpen = document.getElementById('pg-repo-open');
+  const pgRepoDev = document.getElementById('pg-repo-dev');
+  function pgSyncRepoLinks() {
+    pgRepoOpen.href = openLink.href;
+    pgRepoDev.href = devLink.href;
+  }
+  pgSyncRepoLinks();
+  document.getElementById('github-save-btn').addEventListener('click', pgSyncRepoLinks);
+
+  pgRenderFiles();
+  pgEditor.value = pg.files[pg.active] !== undefined ? pg.files[pg.active] : '';
+  pgName.textContent = pg.active;
+  document.querySelector('.pg-out-tab[data-out="preview"]').click();
+  pgRun();
+
+  // ===================== APP SIDEBAR (Dashboard / Coding / Files / AI / Notes / Settings) =====================
+  const appNavButtons = document.querySelectorAll('.app-nav-btn');
+  const appViews = document.querySelectorAll('.app-view');
+
+  function showAppView(name) {
+    appNavButtons.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+    appViews.forEach(v => v.classList.toggle('hidden', v.id !== 'view-' + name));
+    if (name === 'coding') runCurrent();
+    if (name === 'files') pgSyncRepoLinks();
+  }
+
+  appNavButtons.forEach(btn => {
+    btn.addEventListener('click', () => showAppView(btn.dataset.view));
+  });
+
+  document.getElementById('dashboard-start-btn').addEventListener('click', () => showAppView('coding'));
+
+  // --- Notes: freeform scratchpad, autosaved to this browser ---
+  const NOTES_KEY = STORAGE_PREFIX + 'notes';
+  const notesInput = document.getElementById('notes-input');
+  const notesStatus = document.getElementById('notes-status');
+  try {
+    const savedNotes = localStorage.getItem(NOTES_KEY);
+    if (savedNotes !== null) notesInput.value = savedNotes;
+  } catch (e) {}
+
+  let notesTimer = null;
+  notesInput.addEventListener('input', () => {
+    clearTimeout(notesTimer);
+    notesTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(NOTES_KEY, notesInput.value);
+        notesStatus.textContent = 'Saved just now';
+      } catch (e) {
+        notesStatus.textContent = 'Could not save — storage unavailable.';
+      }
+    }, 400);
+  });
+
+  document.getElementById('clear-notes-btn').addEventListener('click', () => {
+    if (!confirm('Clear all notes? This cannot be undone.')) return;
+    notesInput.value = '';
+    try { localStorage.removeItem(NOTES_KEY); } catch (e) {}
+    notesStatus.textContent = 'Notes cleared';
+  });
+
+  // --- AI Plan: a small keyword-matched planning helper (built in, not a live model) ---
+  const AI_TOPICS = [
+    { keys: ['button', 'click', 'event', 'interactive', 'toggle', 'hover'], lesson: 'dom', label: 'DOM & Events', note: 'wire up the click/hover behavior' },
+    { keys: ['list', 'loop', 'repeat', 'each', 'multiple', 'array', 'items'], lesson: 'arrays', label: 'Arrays & Loops', note: 'store and loop over the repeated items' },
+    { keys: ['data', 'object', 'profile', 'record', 'property', 'json'], lesson: 'objects', label: 'Objects', note: 'model the data as an object' },
+    { keys: ['style', 'color', 'layout', 'design', 'theme', 'responsive', 'css'], lesson: 'css', label: 'CSS', note: 'style it once the structure is in place' },
+    { keys: ['script', 'logic', 'calculate', 'function', 'variable', 'javascript', 'js'], lesson: 'js', label: 'JavaScript', note: 'add the behavior/logic' }
+  ];
+
+  document.getElementById('ai-plan-btn').addEventListener('click', () => {
+    const goal = document.getElementById('ai-goal-input').value.trim();
+    const out = document.getElementById('ai-plan-output');
+    if (!goal) {
+      out.innerHTML = '<p style="color:var(--muted);">Describe what you want to build first.</p>';
+      return;
+    }
+    const lower = goal.toLowerCase();
+    const matched = AI_TOPICS.filter(t => t.keys.some(k => lower.includes(k)));
+    const steps = ['Start with <strong>HTML</strong> — lay out the structure and content.'];
+    matched.forEach(t => steps.push(`Then <strong>${t.label}</strong> — ${t.note}.`));
+    if (!matched.some(t => t.lesson === 'css')) steps.push('Then <strong>CSS</strong> — style what you built.');
+    steps.push('Use the Coding tab to try each piece, and Save code as you go so nothing is lost.');
+    out.innerHTML = '<p class="mb-2">A suggested order for "' + goal.replace(/</g, '&lt;') + '":</p><ol class="list-decimal ml-5 space-y-1">' +
+      steps.map(s => '<li>' + s + '</li>').join('') + '</ol>';
+  });
+
+  // --- Settings: mirror the header/other-tab controls so everything lives in one place too ---
+  document.getElementById('theme-toggle-settings').addEventListener('click', () => themeToggle.click());
+  document.getElementById('reset-progress-btn-settings').addEventListener('click', () => document.getElementById('reset-progress-btn').click());
+  document.getElementById('clear-saved-btn-settings').addEventListener('click', () => document.getElementById('clear-saved-btn').click());
+
+  // Keep the Settings theme button's label in sync with the header one
+  const settingsThemeLabel = document.getElementById('theme-toggle-settings-label');
+  new MutationObserver(() => { settingsThemeLabel.textContent = themeLabel.textContent; })
+    .observe(themeLabel, { childList: true, characterData: true, subtree: true });
+  settingsThemeLabel.textContent = themeLabel.textContent;
+
+  // Render the first lesson and progress state on load
+  updateProgressUI();
+  runCurrent();
+</script>
+
+</body>
+</html>
