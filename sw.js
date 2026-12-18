@@ -1,15 +1,14 @@
-/* KRA & Accounting Formula Mastery - works offline: app files and the libraries it loads from CDNs are saved on first visit.
-   Pages are fetched fresh when online and served from the saved copy when offline.
-   Bump V when you change files so installed copies pick up the new version. */
-var V = 'kra-ledger-v2';
-var LOCAL = ["./", "index.html", "style.css", "script.js", "acacia-cloud.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png"];
+/* AcaciCanvas Studio - works offline: app files and the libraries it loads from CDNs are saved on first visit.
+   Supabase (your data) is never cached here. Pages are fetched fresh when online and served from the saved copy when offline. */
+var V = 'acx-canvas-v2';
+var LOCAL = ["./", "index.html", "style.css", "script.js", "acacia-cloud.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png"];
 var CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com'];
 function save(c, u) { return fetch(u).then(function (r) { if (r && (r.ok || r.type === 'opaque')) return c.put(u, r); }).catch(function () {}); }
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return Promise.all(LOCAL.map(function (u) { return save(c, u); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
-  e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('kra-ledger-') === 0 && x !== V; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); }));
+  e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('acx-canvas-') === 0 && x !== V; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener('fetch', function (e) {
   var r = e.request; if (r.method !== 'GET') return;
