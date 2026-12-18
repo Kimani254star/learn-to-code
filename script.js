@@ -1761,3 +1761,29 @@ ${currentCode.html || ''}
     }).catch(() => {});
   }
 })();
+
+/* Install button: a floating "Install app" pill that appears only when the browser says this app can be installed
+   (Chrome / Edge / Android). Same behaviour as Acacia Sell. Hidden once installed or dismissed for the session. */
+(function () {
+  var dp = null, btn = null;
+  function standalone() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+  function hide() { if (btn && btn.parentNode) btn.parentNode.removeChild(btn); btn = null; }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); dp = e;
+    if (standalone() || btn) return;
+    try { if (sessionStorage.getItem('acx_install_hidden')) return; } catch (x) {}
+    btn = document.createElement('div');
+    btn.setAttribute('role', 'button');
+    btn.title = 'Install AcaciCanvas Studio';
+    btn.style.cssText = 'position:fixed;right:16px;bottom:44px;z-index:2147483000;display:flex;align-items:center;gap:6px;background:#b7f24b;color:#11181c;border-radius:999px;padding:9px 8px 9px 16px;font:700 13px system-ui,Segoe UI,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer';
+    btn.innerHTML = '<span>⬇ Install app</span><span data-x="1" title="Dismiss" style="padding:0 8px;opacity:.7;font-size:16px;line-height:1">&times;</span>';
+    btn.addEventListener('click', function (ev) {
+      if (ev.target && ev.target.getAttribute && ev.target.getAttribute('data-x')) { try { sessionStorage.setItem('acx_install_hidden', '1'); } catch (x) {} hide(); return; }
+      if (!dp) return;
+      dp.prompt();
+      dp.userChoice.then(function () { dp = null; hide(); }, function () {});
+    });
+    (document.body || document.documentElement).appendChild(btn);
+  });
+  window.addEventListener('appinstalled', hide);
+})();
