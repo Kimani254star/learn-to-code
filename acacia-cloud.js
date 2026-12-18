@@ -1,4 +1,4 @@
-/* ===== acacia-cloud: AcaciCanvas cloud layer, now on the Sweet Flowers Supabase project =====
+/* ===== acacia-cloud: Ledger cloud layer, on the same Sweet Flowers Supabase project as learn-to-code =====
    - Sign in / sign up with Supabase Auth (the SAME email + password as the Sweet Flowers site)
    - Each login's projects are saved in table codecanvas_data (one row per user) and load on any device
    - Same email + password on Sweet Flowers and here = same Supabase user
@@ -7,7 +7,7 @@
   'use strict';
   var URL_ = 'https://dvyboakfwecqnjqjczur.supabase.co';
   var KEY_ = 'sb_publishable__bL-cHZPo4AejqQXtf0HTg_x5TjXPDe';
-  var AUTH_KEY = 'codecanvas_sfg_auth_v1', TABLE = 'codecanvas_data';
+  var AUTH_KEY = 'ledger_sfg_auth_v1', TABLE = 'codecanvas_data', ROW = 'ledger';   /* same table as learn-to-code, but its own row (key='ledger') so the two apps never overwrite each other */
   var cfg = null, ctx = null, timer = 0;
   var rawSet = Storage.prototype.setItem;
   var low = function (v) { return String(v == null ? '' : v).trim().toLowerCase(); };
@@ -226,7 +226,7 @@
   }
   /*MERGE-END*/
 
-  var rowQ = function () { return 'user_id=eq.' + enc(ctx.companyId) + '&key=eq.data'; };
+  var rowQ = function () { return 'user_id=eq.' + enc(ctx.companyId) + '&key=eq.' + ROW; };
   async function getRow() {
     var r = await req(TABLE + '?select=value,updated_at&' + rowQ());
     if (!r.ok) throw err('offline', 'Could not read data (' + r.status + '). Run codecanvas_sweetflowers.sql in Supabase.');
@@ -239,7 +239,7 @@
     var now = new Date().toISOString(), r, j;
     try {
       if (!prevTs) {
-        r = await req(TABLE, { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ user_id: ctx.companyId, key: 'data', value: v, updated_at: now }) });
+        r = await req(TABLE, { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ user_id: ctx.companyId, key: ROW, value: v, updated_at: now }) });
         if (r.status === 409) return 'conflict';
       } else {
         r = await req(TABLE + '?' + rowQ() + '&updated_at=eq.' + enc(prevTs), { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ value: v, updated_at: now }) });

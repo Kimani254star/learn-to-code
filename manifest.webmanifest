@@ -1,13 +1,13 @@
 {
-  "name": "AcaciCanvas Studio",
-  "short_name": "AcaciCanvas",
-  "description": "Live web editor and preview with Acacia login and cloud sync.",
+  "name": "KRA & Accounting Formula Mastery",
+  "short_name": "KRA Mastery",
+  "description": "Kenya payroll, tax, accounting ratios, loan and journal tools with a bookkeeping and Excel learning path.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f4",
-  "theme_color": "#1b5e20",
+  "background_color": "#f1f5f9",
+  "theme_color": "#107C41",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
