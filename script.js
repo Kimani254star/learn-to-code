@@ -429,10 +429,11 @@ button { background: #b7f24b; color: #11181c; border: none; padding: 0.5rem 1rem
   let currentUser = loadJSON(STORAGE_KEYS.SESSION, null);
 
   // ============================================================
-  // ACACIA CLOUD — same Supabase project, login and per-company sync as the other Acacia apps
-  // (email + password + company name; projects are saved per company and load on any device)
+  // CLOUD — same Supabase project and login as the Sweet Flowers site
+  // (same email + password = same user; projects are saved per login and load on any device)
   // ============================================================
-  const CLOUD_ID_RE = /^(ACC-\d+|company_[A-Za-z0-9_]+)$/i;
+  const CLOUD_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const OLD_COMPANY_RE = /^(ACC-\d+|company_[A-Za-z0-9_]+)$/i;   // ids from the old Acacia company login
   const LAST_COMPANY_KEY = 'codecanvas_last_company_v1';
   const REMEMBER_COMPANY_KEY = 'codecanvas_remember_company_v1';
   const cloudDataKey = (cid) => 'codecanvas_cloud_v1_' + cid;
@@ -469,9 +470,10 @@ button { background: #b7f24b; color: #11181c; border: none; padding: 0.5rem 1rem
     try { cloud = JSON.parse(localStorage.getItem(cloudDataKey(user.companyId)) || 'null'); } catch {}
     const cloudList = cloud && Array.isArray(cloud.projects) ? cloud.projects : [];
     const lastCo = localStorage.getItem(LAST_COMPANY_KEY);
-    const mayUseLocal = !lastCo || lastCo === user.companyId;   // never mix another company's projects in
+    const legacy = !!lastCo && OLD_COMPANY_RE.test(lastCo);      // projects saved here before the move to the Sweet Flowers login are kept
+    const mayUseLocal = !lastCo || lastCo === user.companyId || legacy;   // never mix another login's projects in
     let merged = cloudList.slice();
-    if (mayUseLocal && (!cloudList.length || !lastCo)) {
+    if (mayUseLocal && (!cloudList.length || !lastCo || legacy)) {
       const byId = new Map(cloudList.map(p => [p.id, p]));
       projects.forEach(p => { const c = byId.get(p.id); if (!c || (p.updatedAt || 0) > (c.updatedAt || 0)) byId.set(p.id, p); });
       merged = Array.from(byId.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
@@ -1624,8 +1626,7 @@ ${resolveAssets(currentCode.html || '')}
     const fail = (msg) => { els.gateErrorMsg.textContent = msg; els.gateErrorMsg.classList.remove('hidden'); };
     els.gateErrorMsg.classList.add('hidden');
 
-    if (gateMode === 'signup' && !company) { fail('Enter your company name. Everyone in the same company shares the same projects.'); return; }
-    if (!cloudReady()) { fail('The Acacia cloud script did not load. Check your connection and reload.'); return; }
+    if (!cloudReady()) { fail('The cloud script did not load. Check your connection and reload.'); return; }
 
     const label = els.gateSubmitBtn.textContent;
     els.gateSubmitBtn.disabled = true;
@@ -1641,7 +1642,7 @@ ${resolveAssets(currentCode.html || '')}
           AcaciaCloud.cacheUser(STORAGE_KEYS.USERS, { ...user, passwordHash: r.passwordHash, passwordSalt: r.passwordSalt });
           welcome = `Welcome, ${user.name}`;
         } catch (err) {
-          fail(err.code === 'exists' ? 'That company or email is already registered. Use Login instead.' : (err.message || 'Could not create the account.'));
+          fail(err.code === 'exists' ? 'That email is already registered (maybe on Sweet Flowers). Use Login with the same password.' : (err.message || 'Could not create the account.'));
           return;
         }
       } else {
@@ -1660,7 +1661,7 @@ ${resolveAssets(currentCode.html || '')}
             if (await AcaciaCloud.verifyLocal(cand, password)) { user = { name: cand.name, email: cand.email, role: cand.role || role, companyId: cand.companyId, company: cand.company }; break; }
           }
         }
-        if (!user) { fail('Invalid email, password or company. Check them, or create an account.'); return; }
+        if (!user) { fail('Invalid email or password. Use the same login as Sweet Flowers, or create an account.'); return; }
         welcome = `Welcome back, ${user.name}`;
       }
 
@@ -1672,7 +1673,7 @@ ${resolveAssets(currentCode.html || '')}
       if (company) localStorage.setItem(REMEMBER_COMPANY_KEY, company);
       els.gatePasswordInput.value = '';
       updateAuthUI();
-      showToast(welcome + (st === 'ok' ? ' · synced to Acacia cloud' : ' · offline, saved on this device only'));
+      showToast(welcome + (st === 'ok' ? ' · synced to your account' : ' · offline, saved on this device only'));
     } finally {
       els.gateSubmitBtn.disabled = false;
       els.gateSubmitBtn.textContent = label;
@@ -1682,7 +1683,7 @@ ${resolveAssets(currentCode.html || '')}
   function openAuthModal() { els.authModal.classList.remove('hidden'); els.authModal.classList.add('flex'); }
   function closeAuthModal() { els.authModal.classList.add('hidden'); els.authModal.classList.remove('flex'); }
   function handleLogout() {
-    try { if (cloudReady()) AcaciaCloud.stop(); if (window.AcxSession) AcxSession.clear(true); } catch {}
+    try { if (cloudReady()) AcaciaCloud.stop(); } catch {}
     currentUser = null;
     localStorage.removeItem(STORAGE_KEYS.SESSION);
     closeAuthModal();
@@ -1906,6 +1907,10 @@ ${resolveAssets(currentCode.html || '')}
     startCloudSession(currentUser).then((st) => {
       if (String(st).startsWith('blocked:')) { handleLogout(); showToast(String(st).slice(8)); }
     }).catch(() => {});
+  } else if (currentUser && OLD_COMPANY_RE.test(String(currentUser.companyId || ''))) {
+    // signed in with the old company login: ask for the Sweet Flowers login once
+    handleLogout();
+    showToast('Please log in again with your Sweet Flowers email and password');
   }
 })();
 

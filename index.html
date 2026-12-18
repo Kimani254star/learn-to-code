@@ -10,7 +10,6 @@
   <meta name="apple-mobile-web-app-title" content="AcaciCanvas" />
   <meta name="theme-color" content="#1b5e20" />
   <script>try{if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});}catch(e){}</script>
-  <script src="acacia-session.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AcaciCanvas Studio — Live Web Editor & Preview</title>
   <!-- Tailwind CSS -->
@@ -847,8 +846,8 @@
             <input id="gate-name-input" type="text" placeholder="Full Name"
               class="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm focus:outline-none focus:border-lime-500" />
           </div>
-          <input id="gate-company-input" type="text" autocomplete="organization" placeholder="Company name (same as in Acacia Books)"
-            class="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm focus:outline-none focus:border-lime-500" />
+          <input id="gate-company-input" type="hidden" autocomplete="off"
+            class="hidden w-full rounded-xl border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm focus:outline-none focus:border-lime-500" />
           <input id="gate-email-input" type="email" required placeholder="Email address"
             class="w-full rounded-xl border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm focus:outline-none focus:border-lime-500" />
           <input id="gate-password-input" type="password" required placeholder="Password"
