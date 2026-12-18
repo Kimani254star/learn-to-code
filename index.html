@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <script src="acacia-session.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeCanvas Studio — Live Web Editor & Preview</title>
+  <title>AcaciCanvas Studio — Live Web Editor & Preview</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts for UI, Editor & Web-Available Library Fonts -->
@@ -45,7 +45,7 @@
           </svg>
         </button>
         <h1 class="font-serif font-bold text-2xl sm:text-[28px] leading-none tracking-tight" style="color: var(--text-primary);">
-          CodeCanvas Studio
+          AcaciCanvas Studio
         </h1>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -632,6 +632,9 @@
             <button id="copy-code-btn" title="Copy Code" class="px-2 py-1 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Copy</button>
             <button id="prettify-btn" title="Format Code" class="px-2 py-1 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Prettify</button>
             <button id="preview-toggle-btn" title="Toggle Live Preview" class="px-2 py-1 rounded-lg hover:bg-white/10 hover:text-white transition-colors">Preview</button>
+            <button id="run-btn" title="Run code (Ctrl+Enter)" class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#b7f24b] hover:bg-[#a5e635] text-[#11181c] font-bold transition-colors">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Run
+            </button>
           </div>
         </div>
 
@@ -804,7 +807,7 @@
           <div class="w-10 h-10 rounded-xl bg-[#b7f24b] flex items-center justify-center shadow-md text-[#11181c] font-bold">
             &lt;/&gt;
           </div>
-          <span class="font-serif font-bold text-xl tracking-tight">CodeCanvas Studio</span>
+          <span class="font-serif font-bold text-xl tracking-tight">AcaciCanvas Studio</span>
         </div>
         <div class="relative z-10 my-6 md:my-0">
           <h1 id="gate-hero-title" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight leading-tight">Welcome back</h1>
@@ -814,7 +817,7 @@
           </p>
         </div>
         <div class="relative z-10 text-[11px] text-emerald-200/60 hidden md:block">
-          Secure local session · CodeCanvas Studio
+          Secure local session · AcaciCanvas Studio
         </div>
       </div>
 
@@ -871,7 +874,7 @@
       <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b" style="border-color: var(--border-color);">
         <div>
           <h2 id="dash-welcome" class="font-serif text-2xl font-bold">Dashboard</h2>
-          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Overview of your CodeCanvas Studio workspace</p>
+          <p class="text-xs mt-0.5" style="color: var(--text-muted);">Overview of your AcaciCanvas Studio workspace</p>
         </div>
         <div class="flex items-center gap-2">
           <button id="dash-new-project-btn" class="px-3 py-1.5 rounded-xl bg-[#b7f24b] text-[#11181c] text-xs font-bold hover:bg-[#a5e635]">+ New Project</button>
@@ -918,7 +921,7 @@
           <div id="profile-avatar" class="w-10 h-10 rounded-full bg-[#11181c] text-[#b7f24b] font-bold flex items-center justify-center text-sm shrink-0">G</div>
           <div class="min-w-0">
             <div id="profile-name" class="text-sm font-semibold truncate">Guest Developer</div>
-            <div id="profile-email" class="text-xs truncate" style="color: var(--text-muted);">local@codecanvas.studio</div>
+            <div id="profile-email" class="text-xs truncate" style="color: var(--text-muted);">local@acacicanvas.studio</div>
           </div>
         </div>
         <button id="auth-logout-btn" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition-colors">

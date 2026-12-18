@@ -44,7 +44,7 @@
       name: 'Modern Landing Page',
       desc: 'Dark hero with lime CTA & metrics strip',
       html: `<header class="navbar">
-  <div class="brand">&lt;/&gt; <span>CodeCanvas</span></div>
+  <div class="brand">&lt;/&gt; <span>AcaciCanvas</span></div>
   <nav class="nav-links">
 <a href="#apps">Apps</a>
 <a href="#features">Features</a>
@@ -519,6 +519,7 @@ button { background: #b7f24b; color: #11181c; border: none; padding: 0.5rem 1rem
     copyCodeBtn: document.getElementById('copy-code-btn'),
     prettifyBtn: document.getElementById('prettify-btn'),
     previewToggleBtn: document.getElementById('preview-toggle-btn'),
+    runBtn: document.getElementById('run-btn'),
     editorSettingsShortcut: document.getElementById('editor-settings-shortcut'),
     iframe: document.getElementById('preview-iframe'),
     frameWrapper: document.getElementById('preview-frame-wrapper'),
@@ -967,7 +968,7 @@ console[lvl] = function(...args){ send(lvl, args); if(orig) orig.apply(console, 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${currentCode.name || 'CodeCanvas Preview'}</title>
+  <title>${currentCode.name || 'AcaciCanvas Preview'}</title>
   <style>html{color-scheme:${previewDark ? 'dark' : 'light'};background:${previewDark ? '#0e1416' : '#ffffff'};}</style>
   <style>${currentCode.css || ''}</style>
   ${consoleScript}
@@ -1128,7 +1129,7 @@ ${currentCode.html || ''}
       };
       row.querySelector('.email-proj').onclick = (e) => {
         e.stopPropagation();
-        const subject = encodeURIComponent(`CodeCanvas Project: ${proj.name}`);
+        const subject = encodeURIComponent(`AcaciCanvas Project: ${proj.name}`);
         const body = encodeURIComponent(
           `Project: ${proj.name}\n\n--- HTML ---\n${proj.html || ''}\n\n--- CSS ---\n${proj.css || ''}\n\n--- JS ---\n${proj.js || ''}`
         );
@@ -1274,6 +1275,19 @@ ${currentCode.html || ''}
     } else {
       els.editorPanel.style.width = '50%';
     }
+  });
+  function runCode() {
+    if (els.previewPanel.classList.contains('hidden')) {   // make sure the preview is showing
+      els.previewPanel.classList.remove('hidden');
+      els.resizer.classList.remove('hidden');
+      els.editorPanel.style.width = '50%';
+    }
+    runPreview();
+    showToast('Ran ' + (currentCode.name || 'project'));
+  }
+  els.runBtn.addEventListener('click', runCode);
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runCode(); }
   });
   function toggleConsolePanel() {
     const isHidden = els.consolePanel.classList.toggle('hidden');
