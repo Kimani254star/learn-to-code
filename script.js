@@ -970,12 +970,12 @@ console[lvl] = function(...args){ send(lvl, args); if(orig) orig.apply(console, 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${currentCode.name || 'AcaciCanvas Preview'}</title>
   <style>html{color-scheme:${previewDark ? 'dark' : 'light'};background:${previewDark ? '#0e1416' : '#ffffff'};}</style>
-  <style>${currentCode.css || ''}</style>
+  <style>${resolveAssets(currentCode.css || '')}</style>
   ${consoleScript}
 </head>
 <body>
-${currentCode.html || ''}
-<script>try { ${currentCode.js || ''} } catch (err) { console.error(err.message); }<\/script>
+${resolveAssets(currentCode.html || '')}
+<script>try { ${resolveAssets(currentCode.js || '')} } catch (err) { console.error(err.message); }<\/script>
 </body>
 </html>`;
   }
@@ -1750,6 +1750,153 @@ ${currentCode.html || ''}
   renderSettingsUsers();
   applyRolePresets(els.suRole.value);
   switchSideTab('explorer');
+
+  // ============================================================
+  // IMAGES — add pictures to the website you are building
+  // Upload (or drop / paste) an image, it is shrunk, saved with the project and used as  images/<name>
+  // in your HTML / CSS / JS. The live preview and the downloaded index.html embed them automatically.
+  // ============================================================
+  const MAX_IMG_SIDE = 1600;
+
+  function getAssets() { return (currentCode.assets && typeof currentCode.assets === 'object') ? currentCode.assets : {}; }
+
+  function resolveAssets(text) {
+    const a = getAssets();
+    let out = String(text || '');
+    Object.keys(a).forEach((name) => {
+      out = out.split('./images/' + name).join(a[name]).split('images/' + name).join(a[name]);
+    });
+    return out;
+  }
+
+  function readAsDataURL(file) {
+    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(file); });
+  }
+
+  // Shrink big photos so projects stay small enough to save and sync
+  async function prepareImage(file) {
+    const raw = await readAsDataURL(file);
+    if (/svg|gif/i.test(file.type)) return { dataUrl: raw, ext: file.type.includes('svg') ? 'svg' : 'gif' };
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = raw; });
+    const scale = Math.min(1, MAX_IMG_SIDE / Math.max(img.width, img.height));
+    const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+    if (scale === 1 && file.size < 250 * 1024) return { dataUrl: raw, ext: (file.type.split('/')[1] || 'png').replace('jpeg', 'jpg') };
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(img, 0, 0, w, h);
+    let out = c.toDataURL('image/webp', 0.86);
+    if (!out.startsWith('data:image/webp')) out = c.toDataURL('image/jpeg', 0.86);
+    return { dataUrl: out, ext: out.startsWith('data:image/webp') ? 'webp' : 'jpg' };
+  }
+
+  function uniqueAssetName(base, ext) {
+    const a = getAssets();
+    const clean = (base || 'image').toLowerCase().replace(/\.[a-z0-9]+$/i, '').replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'image';
+    let name = clean + '.' + ext, n = 2;
+    while (a[name]) name = clean + '-' + (n++) + '.' + ext;
+    return name;
+  }
+
+  function insertAtCursor(text) {
+    const ta = els.textarea;
+    const s0 = ta.selectionStart, e0 = ta.selectionEnd;
+    ta.value = ta.value.slice(0, s0) + text + ta.value.slice(e0);
+    ta.selectionStart = ta.selectionEnd = s0 + text.length;
+    ta.focus();
+    ta.dispatchEvent(new Event('input'));
+  }
+
+  function snippetFor(name) {
+    if (activeLang === 'css') return `url('images/${name}')`;
+    if (activeLang === 'js') return `'images/${name}'`;
+    return `<img src="images/${name}" alt="${name.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ')}">`;
+  }
+
+  async function addImageFiles(fileList, insertFirst) {
+    const files = Array.from(fileList || []).filter(f => /^image\//.test(f.type));
+    if (!files.length) { showToast('Choose an image file (PNG, JPG, WEBP, GIF or SVG)'); return []; }
+    const names = [];
+    for (const f of files) {
+      try {
+        const { dataUrl, ext } = await prepareImage(f);
+        const name = uniqueAssetName(f.name.replace(/^image\.[a-z]+$/i, 'pasted-image'), ext);
+        currentCode.assets = { ...getAssets(), [name]: dataUrl };
+        names.push(name);
+      } catch (err) { showToast('Could not read ' + f.name); }
+    }
+    if (!names.length) return [];
+    saveJSON(STORAGE_KEYS.CURRENT, currentCode);
+    if (insertFirst) insertAtCursor(snippetFor(names[0]));
+    else runPreview();
+    showToast(`${names.length} image${names.length > 1 ? 's' : ''} added · use images/${names[0]}`);
+    return names;
+  }
+
+  function renderImagesModal() {
+    let ov = document.getElementById('images-modal');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'images-modal';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px';
+      document.body.appendChild(ov);
+      ov.addEventListener('click', (e) => { if (e.target === ov) ov.remove(); });
+    }
+    const a = getAssets(), names = Object.keys(a);
+    const kb = Math.round(names.reduce((t, n) => t + a[n].length, 0) / 1024 * 0.75);
+    ov.innerHTML = `
+      <div style="background:var(--bg-panel);color:var(--text-primary);border:1px solid var(--border-color);border-radius:16px;width:min(640px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 25px 50px -12px rgba(0,0,0,.4);font-family:var(--ui-font)">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border-color)">
+          <div><div style="font-weight:700;font-size:15px">Images for this website</div>
+          <div style="font-size:12px;color:var(--text-muted)">Use them as <code>images/name.jpg</code> in HTML, CSS or JS · ${names.length} image${names.length === 1 ? '' : 's'} · ${kb} KB</div></div>
+          <button id="img-close" style="border:0;background:none;color:var(--text-muted);font-size:20px;cursor:pointer">&times;</button>
+        </div>
+        <div style="padding:14px 18px;overflow:auto">
+          <label id="img-drop" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px;border:2px dashed var(--border-color);border-radius:12px;cursor:pointer;background:var(--bg-panel-alt);text-align:center">
+            <b style="font-size:13px">Click to upload, or drop images here</b>
+            <span style="font-size:12px;color:var(--text-muted)">PNG, JPG, WEBP, GIF, SVG · big photos are shrunk to ${MAX_IMG_SIDE}px</span>
+            <input id="img-file" type="file" accept="image/*" multiple style="display:none">
+          </label>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:14px">
+            ${names.map((n) => `
+              <div style="border:1px solid var(--border-color);border-radius:12px;overflow:hidden;background:var(--bg-panel-alt)">
+                <div style="height:100px;background:#8883 center/contain no-repeat url('${a[n]}')"></div>
+                <div style="padding:8px">
+                  <div style="font-size:12px;font-weight:600;word-break:break-all">${n}</div>
+                  <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+                    <button data-ins="${n}" style="border:0;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;background:var(--accent-lime);color:#11181c;cursor:pointer">Insert</button>
+                    <button data-cp="${n}" style="border:1px solid var(--border-color);border-radius:8px;padding:4px 8px;font-size:11px;background:transparent;color:var(--text-primary);cursor:pointer">Copy path</button>
+                    <button data-del="${n}" style="border:1px solid var(--border-color);border-radius:8px;padding:4px 8px;font-size:11px;background:transparent;color:#e11d48;cursor:pointer">Delete</button>
+                  </div>
+                </div>
+              </div>`).join('') || '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:13px;padding:10px">No images yet.</div>'}
+          </div>
+        </div>
+      </div>`;
+    ov.querySelector('#img-close').onclick = () => ov.remove();
+    const fileInput = ov.querySelector('#img-file');
+    fileInput.onchange = async () => { await addImageFiles(fileInput.files, false); renderImagesModal(); };
+    const drop = ov.querySelector('#img-drop');
+    drop.ondragover = (e) => { e.preventDefault(); drop.style.borderColor = 'var(--accent-green)'; };
+    drop.ondragleave = () => { drop.style.borderColor = 'var(--border-color)'; };
+    drop.ondrop = async (e) => { e.preventDefault(); await addImageFiles(e.dataTransfer.files, false); renderImagesModal(); };
+    ov.querySelectorAll('[data-ins]').forEach(b => b.onclick = () => { insertAtCursor(snippetFor(b.dataset.ins)); ov.remove(); });
+    ov.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { navigator.clipboard && navigator.clipboard.writeText('images/' + b.dataset.cp); showToast('Copied images/' + b.dataset.cp); });
+    ov.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+      const next = { ...getAssets() }; delete next[b.dataset.del];
+      currentCode.assets = next; saveJSON(STORAGE_KEYS.CURRENT, currentCode); runPreview(); renderImagesModal();
+    });
+  }
+
+  document.getElementById('images-btn').addEventListener('click', renderImagesModal);
+  // drop or paste a picture straight into the code editor
+  els.textarea.addEventListener('dragover', (e) => { if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) e.preventDefault(); });
+  els.textarea.addEventListener('drop', (e) => {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) { e.preventDefault(); addImageFiles(e.dataTransfer.files, true); }
+  });
+  els.textarea.addEventListener('paste', (e) => {
+    const files = Array.from((e.clipboardData && e.clipboardData.files) || []).filter(f => /^image\//.test(f.type));
+    if (files.length) { e.preventDefault(); addImageFiles(files, true); }
+  });
+
   updateAuthUI();
   switchLang('html');
   runPreview();
