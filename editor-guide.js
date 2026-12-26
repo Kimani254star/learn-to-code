@@ -112,5 +112,8 @@
   box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
   /* keep editor shortcuts from firing behind the open guide */
   box.addEventListener('keydown', function (e) { e.stopPropagation(); });
-  open.addEventListener('click', function () { box.showModal(); box.scrollTop = 0; });
+  function show() { box.showModal(); box.scrollTop = 0; }
+  open.addEventListener('click', show);
+  var headerBtn = document.getElementById('editor-guide-top');
+  if (headerBtn) headerBtn.addEventListener('click', show);
 })();
